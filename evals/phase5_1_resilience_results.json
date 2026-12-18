@@ -1,0 +1,14 @@
+{
+  "phase": "5.1",
+  "live_executed": false,
+  "network_blocked": true,
+  "verified": {
+    "configurable_timeouts": true,
+    "per_call_and_task_timeout": true,
+    "bounded_retries_and_budget_headroom": true,
+    "sanitized_merchant_errors": true,
+    "partial_grounded_results_on_failure": true,
+    "windows_strict_tempdir_cleanup": true,
+    "mcp_failure_handled": true
+  }
+}

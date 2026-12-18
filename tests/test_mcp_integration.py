@@ -23,16 +23,25 @@ WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.mark.asyncio
 async def test_mcp_server_connection_and_discovery():
-    """Verify real stdio connection, initialization handshake, and discovery of exactly 8 tools."""
+    """Verify real stdio connection, initialization handshake, and discovery of all 9 approved tools, contracts, and permissions."""
+    from src.retailmind.tools.registry import TOOL_REGISTRY
+
     client = RetailMindMCPClient()
     async with client:
         assert client.is_connected is True
         tools = client.get_discovered_tools()
-        assert len(tools) == 8
+        assert len(tools) == 9
         assert set(tools.keys()) == EXPECTED_TOOLS
+        assert set(TOOL_REGISTRY.keys()) == EXPECTED_TOOLS
+
+        # Verify original 8 tools remain read_only except generate_report (write_approval_required)
+        for t_name in EXPECTED_TOOLS:
+            expected_perm = "write_approval_required" if t_name == "generate_report" else "read_only"
+            assert TOOL_REGISTRY[t_name]["permission"] == expected_perm
+            assert tools[t_name].input_schema is not None
 
         declarations = client.get_gemini_tool_declarations()
-        assert len(declarations) == 8
+        assert len(declarations) == 9
         decl_names = {d.name for d in declarations}
         assert decl_names == EXPECTED_TOOLS
 

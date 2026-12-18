@@ -238,7 +238,7 @@ def test_agent_loop_mocked_execution(tmp_path: Path):
 
     resp2 = MagicMock()
     resp2.function_calls = []
-    resp2.text = "The total net revenue is $280.00."
+    resp2.text = "The total net revenue is $100.00."
     resp2.candidates = [candidate_turn2]
     resp2.usage_metadata = {"prompt_token_count": 600, "candidates_token_count": 60}
 
@@ -266,5 +266,5 @@ def test_agent_loop_mocked_execution(tmp_path: Path):
     assert result.stop_reason == "FINAL_ANSWER"
     assert result.turns_executed == 2
     assert result.tool_calls_count == 1
-    assert "total net revenue is $280.00" in result.final_answer
+    assert "total net revenue is $100.00" in result.final_answer
     assert trace_file.exists()

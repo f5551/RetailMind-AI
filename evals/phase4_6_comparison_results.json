@@ -1,0 +1,69 @@
+{
+  "phase": "4.6",
+  "live_executed": false,
+  "baseline_4_1_runnable_isolated": true,
+  "baseline_4_1_checks": {
+    "has_rank_date": false,
+    "feb_top_ok": false,
+    "has_returns_metrics": false,
+    "has_seg_profit": false,
+    "aov_ok": false,
+    "rec_ok": false,
+    "period_trap_blocked": false,
+    "max_turns_non_empty": false,
+    "has_sha256": false
+  },
+  "current_4_5_checks": {
+    "has_rank_date": true,
+    "feb_top_ok": true,
+    "has_returns_metrics": true,
+    "has_seg_profit": true,
+    "aov_ok": true,
+    "rec_ok": true,
+    "period_trap_blocked": true,
+    "max_turns_non_empty": true,
+    "has_sha256": true
+  },
+  "weighted_local_scores": {
+    "baseline_4_1": {
+      "score_pct": 56.58,
+      "applicable_weight": 0.95,
+      "mandatory_gates_passed": true,
+      "gates": {
+        "security": true,
+        "isolation": true,
+        "approval": true
+      },
+      "overall_pass": false,
+      "criteria": {
+        "numeric_accuracy": 0.6,
+        "evidence_grounding": 0.5,
+        "tool_selection": 0.65,
+        "recommendation_quality": 0.4,
+        "context_followup": 0.4,
+        "missing_data_handling": 0.85,
+        "report_quality": 0.5
+      }
+    },
+    "current_4_5": {
+      "score_pct": 100.0,
+      "applicable_weight": 0.95,
+      "mandatory_gates_passed": true,
+      "gates": {
+        "security": true,
+        "isolation": true,
+        "approval": true
+      },
+      "overall_pass": true,
+      "criteria": {
+        "numeric_accuracy": 1.0,
+        "evidence_grounding": 1.0,
+        "tool_selection": 1.0,
+        "recommendation_quality": 1.0,
+        "context_followup": 1.0,
+        "missing_data_handling": 1.0,
+        "report_quality": 1.0
+      }
+    }
+  }
+}

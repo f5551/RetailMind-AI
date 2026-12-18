@@ -1,0 +1,14 @@
+{
+  "benchmark_total_cases": 40,
+  "arabic_cases": 20,
+  "english_cases": 20,
+  "deferred_live_gemini_cases": 35,
+  "local_only_cases": 5,
+  "diagnostic_findings": {
+    "rank_products_supports_date_filter": true,
+    "segment_sales_supports_date_filter": true,
+    "guard_blocks_derived_aov": false,
+    "guard_wipes_recommendation_with_marketing_word": false,
+    "guard_allows_clean_grounded_summary": true
+  }
+}

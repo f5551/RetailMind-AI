@@ -66,8 +66,12 @@ reports/*
 # Pytest / Unit Test caches
 .pytest_cache/
 .pytest_tmp/
+.pytest_tmp*/
 .coverage
 htmlcov/
+
+# Local media / promotional assets
+promotional_video/
 
 # Editor & OS files
 .vscode/

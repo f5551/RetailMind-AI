@@ -1,0 +1,13 @@
+{
+  "phase": "4.4",
+  "live_executed": false,
+  "network_blocked_in_tests": true,
+  "improvements_verified": {
+    "deterministic_dataset_context_injected": true,
+    "system_instruction_updated_for_phase_4_2_and_followups": true,
+    "verified_memory_facts_with_period_returns_provenance": true,
+    "followup_and_dataset_swap_isolation_verified": true,
+    "termination_fallbacks_max_turns_budget_empty_error": true,
+    "security_approvals_and_grounding_preserved": true
+  }
+}

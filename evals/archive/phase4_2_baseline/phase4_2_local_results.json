@@ -1,0 +1,21 @@
+{
+  "phase": "4.2",
+  "benchmark_total_cases": 40,
+  "live_sample_distribution": {
+    "ar": 6,
+    "en": 6,
+    "total": 12
+  },
+  "live_executed": false,
+  "improvements_verified": {
+    "rank_products_supports_date_filter": true,
+    "segment_sales_supports_date_filter": true,
+    "unified_date_validation_and_filtering": true,
+    "summarize_sales_returns_metrics": true,
+    "segment_sales_gross_profit_and_margin": true,
+    "unified_gross_profit_with_backward_compat": true,
+    "partial_and_missing_cost_safe_handling": true,
+    "mcp_schemas_and_stdio_verified": true
+  },
+  "baseline_4_1_preserved_at": "C:\\Users\\HP\\Desktop\\RetailMind A\\evals\\baseline_local_results.json"
+}

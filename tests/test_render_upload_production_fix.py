@@ -67,8 +67,11 @@ def test_production_mode_detection():
 
 
 def test_render_production_csv_upload_succeeds():
-    """In Render production mode, a valid sales CSV is successfully accepted and registered."""
+    """Unified Two-Mode Policy: ENVIRONMENT=production / RENDER=true alone does NOT bypass Public Demo restriction.
+    Custom CSV uploads require explicit Trusted Local secret + loopback OR explicit organizational auth token.
+    """
     os.environ["RENDER"] = "true"
+    os.environ["ENVIRONMENT"] = "production"
     os.environ["STREAMLIT_SERVER_ADDRESS"] = "0.0.0.0"
 
     df_valid = pd.DataFrame({
@@ -78,20 +81,24 @@ def test_render_production_csv_upload_succeeds():
         "unit_price": [25.0, 50.0],
     })
 
-    # verify_approved_synthetic_dataset returns True in production
-    is_compliant, reason = verify_approved_synthetic_dataset("sales.csv", df_valid)
-    assert is_compliant is True
-    assert reason == ""
+    # Public Demo: custom CSV without auth token MUST be rejected even when RENDER=true / ENVIRONMENT=production
+    is_compliant, reason = verify_approved_synthetic_dataset("sales.csv", df_valid, force_test_mode=False)
+    assert is_compliant is False
+    assert "UNAUTHENTICATED_DEMO_RESTRICTION" in reason
 
-    # Full registration pipeline
+    # Trusted Local mode: loopback + explicit RETAILMIND_LOCAL_DEV_SECRET succeeds
+    os.environ["STREAMLIT_SERVER_ADDRESS"] = "127.0.0.1"
+    os.environ["RETAILMIND_LOCAL_DEV_SECRET"] = "trusted-local-secret-xyz"
     processed = DatasetManager.register_dataset(
-        session_id="render_prod_session_101",
+        session_id="trusted_local_session_101",
         csv_path_or_df=df_valid,
         user_id="merchant_user_1",
+        auth_token="trusted-local-secret-xyz",
+        force_test_mode=False,
     )
     assert processed is not None
     assert len(processed.valid_df) == 2
-    assert DatasetManager.has_dataset("render_prod_session_101") is True
+    assert DatasetManager.has_dataset("trusted_local_session_101") is True
 
 
 def test_public_interface_rejects_local_testing_bypass():

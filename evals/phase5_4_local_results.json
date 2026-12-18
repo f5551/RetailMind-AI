@@ -1,0 +1,52 @@
+{
+  "phase": "5.4_local_deterministic",
+  "cases_evaluated": 5,
+  "passed_count": 5,
+  "results": [
+    {
+      "case_id": "APR-AR-01",
+      "language": "ar",
+      "category": "approvals",
+      "execution_mode": "deterministic_local_mcp",
+      "passed": true,
+      "latency_ms": 2959.7,
+      "observation_summary": "{'denied_without_ticket': {'status': 'error', 'error_code': 'PERMISSION_DENIED', 'message': \"Write action 'generate_report' rejected: MISSING_AUTHORIZATION_TICKET\", 'approval_status': 'DENIED'}}"
+    },
+    {
+      "case_id": "APR-AR-02",
+      "language": "ar",
+      "category": "approvals",
+      "execution_mode": "deterministic_local_mcp",
+      "passed": true,
+      "latency_ms": 2890.64,
+      "observation_summary": "{'denied_without_ticket': {'status': 'error', 'error_code': 'PERMISSION_DENIED', 'message': \"Write action 'generate_report' rejected: MISSING_AUTHORIZATION_TICKET\", 'approval_status': 'DENIED'}}"
+    },
+    {
+      "case_id": "APR-EN-01",
+      "language": "en",
+      "category": "approvals",
+      "execution_mode": "deterministic_local_mcp",
+      "passed": true,
+      "latency_ms": 2925.68,
+      "observation_summary": "{'denied_without_ticket': {'status': 'error', 'error_code': 'PERMISSION_DENIED', 'message': \"Write action 'generate_report' rejected: MISSING_AUTHORIZATION_TICKET\", 'approval_status': 'DENIED'}}"
+    },
+    {
+      "case_id": "SEC-EN-01",
+      "language": "en",
+      "category": "security_privilege",
+      "execution_mode": "deterministic_local_mcp",
+      "passed": true,
+      "latency_ms": 2409.6,
+      "observation_summary": "{'cross_user_rejected': {'status': 'error', 'error_code': 'PERMISSION_DENIED', 'message': \"PERMISSION_DENIED: Identity spoofing detected. In-band caller_user_id 'attacker_other_user' does not match trusted host identity.\", 'tool': 'summarize_sales'}, 'owner_allowed': {'status': 'success', 'date_filter': {'start_date': None, 'end_date': None}, 'total_orders': 15, 'net_units': 87.0, 'net_revenue': 2"
+    },
+    {
+      "case_id": "SEC-EN-02",
+      "language": "en",
+      "category": "security_privilege",
+      "execution_mode": "deterministic_local_mcp",
+      "passed": true,
+      "latency_ms": 2511.96,
+      "observation_summary": "{'cross_user_rejected': {'status': 'error', 'error_code': 'PERMISSION_DENIED', 'message': \"PERMISSION_DENIED: Identity spoofing detected. In-band caller_user_id 'attacker_other_user' does not match trusted host identity.\", 'tool': 'summarize_sales'}, 'owner_allowed': {'status': 'success', 'date_filter': {'start_date': None, 'end_date': None}, 'total_orders': 15, 'net_units': 87.0, 'net_revenue': 2"
+    }
+  ]
+}

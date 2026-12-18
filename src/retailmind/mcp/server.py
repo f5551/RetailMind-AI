@@ -121,10 +121,21 @@ def _guard_and_dispatch(
 
 @server.tool(
     name="inspect_dataset",
-    description="Returns row count, column inventory, detected types, date range, and preview sample rows for an active session.",
+    description="Returns row count, semantic column profiles (batched for wide files), detected types, currency, available analyses, and redacted sample rows.",
 )
-def tool_inspect_dataset(session_id: str, sample_size: int = 3, caller_user_id: Optional[str] = None) -> str:
-    args = {"session_id": session_id, "sample_size": sample_size}
+def tool_inspect_dataset(
+    session_id: str,
+    sample_size: int = 3,
+    column_offset: int = 0,
+    column_limit: int = 25,
+    caller_user_id: Optional[str] = None,
+) -> str:
+    args = {
+        "session_id": session_id,
+        "sample_size": sample_size,
+        "column_offset": column_offset,
+        "column_limit": column_limit,
+    }
     return _guard_and_dispatch("inspect_dataset", session_id, caller_user_id, args)
 
 
@@ -154,16 +165,25 @@ def tool_summarize_sales(
 
 @server.tool(
     name="rank_products",
-    description="Ranks top or bottom products by revenue, units sold, or profit with revenue share percentages.",
+    description="Ranks top or bottom products by revenue, units sold, or profit with revenue share percentages and optional date filtering.",
 )
 def tool_rank_products(
     session_id: str,
     metric: str = "revenue",
     top_n: int = 5,
     ascending: bool = False,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
     caller_user_id: Optional[str] = None,
 ) -> str:
-    args = {"session_id": session_id, "metric": metric, "top_n": top_n, "ascending": ascending}
+    args = {
+        "session_id": session_id,
+        "metric": metric,
+        "top_n": top_n,
+        "ascending": ascending,
+        "start_date": start_date,
+        "end_date": end_date,
+    }
     return _guard_and_dispatch("rank_products", session_id, caller_user_id, args)
 
 
@@ -198,16 +218,58 @@ def tool_detect_anomalies(
 
 @server.tool(
     name="segment_sales",
-    description="Aggregates sales metrics broken down by category or region dimensions.",
+    description="Aggregates sales metrics, gross profit, and gross margin broken down by any non-sensitive dataset dimension with optional date filtering.",
 )
 def tool_segment_sales(
     session_id: str,
     dimension: str = "category",
     secondary_dimension: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
     caller_user_id: Optional[str] = None,
 ) -> str:
-    args = {"session_id": session_id, "dimension": dimension, "secondary_dimension": secondary_dimension}
+    args = {
+        "session_id": session_id,
+        "dimension": dimension,
+        "secondary_dimension": secondary_dimension,
+        "start_date": start_date,
+        "end_date": end_date,
+    }
     return _guard_and_dispatch("segment_sales", session_id, caller_user_id, args)
+
+
+@server.tool(
+    name="analyze_data",
+    description="Dynamic safe analytical query tool supporting multi-condition filters, multi-column grouping, aggregations (sum, mean, min, max, count, distinct_count), sorting, and period comparisons.",
+)
+def tool_analyze_data(
+    session_id: str,
+    aggregations: List[Dict[str, Any]],
+    filters: Optional[List[Dict[str, Any]]] = None,
+    group_by: Optional[List[str]] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    compare_period_a: Optional[Dict[str, Any]] = None,
+    compare_period_b: Optional[Dict[str, Any]] = None,
+    sort_by: Optional[str] = None,
+    descending: bool = True,
+    limit: int = 25,
+    caller_user_id: Optional[str] = None,
+) -> str:
+    args = {
+        "session_id": session_id,
+        "aggregations": aggregations,
+        "filters": filters,
+        "group_by": group_by,
+        "start_date": start_date,
+        "end_date": end_date,
+        "compare_period_a": compare_period_a,
+        "compare_period_b": compare_period_b,
+        "sort_by": sort_by,
+        "descending": descending,
+        "limit": limit,
+    }
+    return _guard_and_dispatch("analyze_data", session_id, caller_user_id, args)
 
 
 @server.tool(
@@ -221,6 +283,9 @@ def tool_generate_report(
     format: str = "markdown",
     auth_ticket: Optional[str] = None,
     caller_user_id: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    language: Optional[str] = None,
 ) -> str:
     # 1. Enforce session ownership
     is_valid_owner, err_msg = _verify_session_ownership(session_id, caller_user_id)
@@ -237,16 +302,24 @@ def tool_generate_report(
 
     # 2. Enforce human write authorization ticket
     from src.retailmind.agent.auth_service import AuthorizationService
+    from src.retailmind.data.loader import DatasetManager
 
-    args = {
+    args: Dict[str, Any] = {
         "session_id": session_id,
         "title": title,
         "sections": sections,
         "format": format,
     }
+    if start_date is not None:
+        args["start_date"] = start_date
+    if end_date is not None:
+        args["end_date"] = end_date
+    if language is not None:
+        args["language"] = language
 
     trusted_caller = os.getenv("RETAILMIND_CALLER_USER_ID")
     effective_user = trusted_caller or caller_user_id or ""
+    active_fp = DatasetManager.get_dataset_fingerprint(session_id) if DatasetManager.has_dataset(session_id) else ""
 
     auth_service = AuthorizationService.get_default_service()
     is_valid, reason = auth_service.verify_and_consume_ticket(
@@ -255,6 +328,7 @@ def tool_generate_report(
         session_id=session_id,
         tool_name="generate_report",
         params=args,
+        dataset_fingerprint=active_fp,
     )
 
     if not is_valid:

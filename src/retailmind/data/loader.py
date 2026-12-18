@@ -1,6 +1,7 @@
 """RetailMind AI — CSV Ingestion, Parsing, Validation & Cross-Process Synchronization Engine."""
 
 import hashlib
+import hmac
 import json
 import logging
 import math
@@ -11,7 +12,7 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 import pandas as pd
 
@@ -19,6 +20,161 @@ logger = logging.getLogger("retailmind.data.loader")
 
 # Forbidden leading formula injection characters
 FORMULA_INJECTION_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+# Bilingual canonical column aliases (normalized keys -> canonical role)
+_ARABIC_DIGITS_TRANS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٬−", "01234567890123456789.,-")
+_ARABIC_DIACRITICS_RE = re.compile(r"[\u064b-\u065f\u0670\u0640]")
+
+CANONICAL_COLUMN_ALIASES: Dict[str, Tuple[str, ...]] = {
+    "date": (
+        "date", "order_date", "sale_date", "transaction_date",
+        "تاريخ", "التاريخ", "تاريخ_الطلب", "تاريخ_البيع", "تاريخ_المعامله", "تاريخ_الفاتوره",
+    ),
+    "product": (
+        "product", "product_name", "item_name", "sku_name",
+        "المنتج", "اسم_المنتج", "الصنف", "اسم_الصنف", "السلعه",
+    ),
+    "quantity": (
+        "quantity", "qty", "units", "الكميه", "العدد", "عدد_الوحدات",
+    ),
+    "unit_price": (
+        "unit_price", "price_per_unit", "selling_price",
+        "سعر_الوحده", "السعر", "سعر_البيع",
+    ),
+    "unit_cost": (
+        "unit_cost", "cost_per_unit", "cogs",
+        "تكلفه_الوحده", "التكلفه", "سعر_التكلفه",
+    ),
+    "category": (
+        "category", "product_category", "الفئه", "التصنيف", "القسم",
+    ),
+    "region": (
+        "region", "area", "city", "location", "المنطقه", "المدينه", "المحافظه",
+    ),
+    "order_id": (
+        "order_id", "invoice_id", "receipt_id", "transaction_id",
+        "رقم_الطلب", "رقم_الفاتوره", "معرف_الطلب",
+    ),
+}
+
+# Never auto-map line/invoice totals or ambiguous amounts to unit_price
+TOTAL_AMOUNT_EXCLUSIONS = {
+    "total", "line_total", "order_total", "grand_total", "subtotal",
+    "amount", "amt", "total_amount", "revenue", "sales",
+    "الاجمالي", "اجمالي", "المبلغ", "اجمالي_السطر", "اجمالي_الفاتوره", "قيمه_الفاتوره", "صافي_المبيعات",
+}
+
+SENSITIVE_COLUMN_KEYWORDS = (
+    "email", "e-mail", "phone", "mobile", "tel", "address", "street",
+    "ssn", "national_id", "passport", "iban", "bank", "card_number", "credit_card",
+    "بريد", "ايميل", "جوال", "هاتف", "موبايل", "عنوان", "هويه", "بطاقه", "حساب_بنكي",
+)
+
+_CURRENCY_TOKEN_MAP: Dict[str, str] = {
+    "$": "USD", "usd": "USD", "us$": "USD", "دولار": "USD",
+    "sar": "SAR", "sr": "SAR", "ر.س": "SAR", "رس": "SAR", "ريال": "SAR", "ريال سعودي": "SAR",
+    "aed": "AED", "د.إ": "AED", "درهم": "AED",
+    "yer": "YER", "ر.ي": "YER", "ريال يمني": "YER",
+    "eur": "EUR", "€": "EUR", "يورو": "EUR",
+    "gbp": "GBP", "£": "GBP", "جنيه": "GBP",
+    "egp": "EGP", "ج.م": "EGP",
+    "kwd": "KWD", "د.ك": "KWD",
+    "qar": "QAR", "ر.ق": "QAR",
+    "omr": "OMR", "ر.ع": "OMR",
+    "bhd": "BHD", "د.ب": "BHD",
+}
+_CURRENCY_REGEX = re.compile(
+    r"(?<![A-Za-z0-9_])("
+    + "|".join(re.escape(k) for k in sorted(_CURRENCY_TOKEN_MAP.keys(), key=len, reverse=True))
+    + r")(?![A-Za-z0-9_])",
+    re.IGNORECASE,
+)
+
+
+def normalize_header_token(header: str) -> str:
+    """Normalizes a CSV header for bilingual matching (Arabic + English) without altering raw storage."""
+    s = str(header or "").lstrip("\ufeff").strip().lower()
+    s = _ARABIC_DIACRITICS_RE.sub("", s)
+    s = s.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+    s = s.replace("ة", "ه").replace("ى", "ي")
+    s = re.sub(r"[\s\-]+", "_", s)
+    s = re.sub(r"_+", "_", s).strip("_")
+    return s
+
+
+def classify_column_sensitivity(col_name: str) -> bool:
+    """Returns True if a column name indicates PII or sensitive personal/payment data."""
+    norm = normalize_header_token(col_name)
+    return any(kw in norm for kw in SENSITIVE_COLUMN_KEYWORDS)
+
+
+def normalize_numeric_string(raw: str) -> str:
+    """Normalizes Arabic-Indic numerals, Arabic decimal/thousands marks, and ASCII thousands commas."""
+    s = str(raw or "").strip().translate(_ARABIC_DIGITS_TRANS)
+    # Remove spaces around sign or digits
+    s = s.replace("\u00a0", "").strip()
+    # Strip thousands commas: e.g. 1,200 or 1,200.50 -> 1200 or 1200.50
+    if re.match(r"^-?\d{1,3}(,\d{3})+(\.\d+)?$", s):
+        s = s.replace(",", "")
+    elif "," in s and "." not in s and re.match(r"^-?\d+,\d{1,2}$", s):
+        # European decimal comma fallback (e.g., 25,50)
+        s = s.replace(",", ".")
+    return s
+
+
+def extract_currency_and_numeric_str(raw: str) -> Tuple[Optional[str], str]:
+    """Extracts an optional currency code and returns the normalized numeric string."""
+    s = str(raw or "").strip()
+    detected: Optional[str] = None
+    m = _CURRENCY_REGEX.search(s)
+    if m:
+        tok = m.group(1).lower()
+        detected = _CURRENCY_TOKEN_MAP.get(tok)
+        s = _CURRENCY_REGEX.sub("", s).strip()
+    return detected, normalize_numeric_string(s)
+
+
+def parse_flexible_date(raw: str) -> str:
+    """Parses ISO-8601, slash, dash, and Arabic-digit date strings into YYYY-MM-DD."""
+    s = str(raw or "").strip().translate(_ARABIC_DIGITS_TRANS)
+    if not s or s.lower() in ("nan", "none", "null", "nat"):
+        raise ValueError("Empty date")
+    # Try ISO / year-first without dayfirst first
+    if re.match(r"^\d{4}[-/]\d{1,2}[-/]\d{1,2}", s):
+        return pd.to_datetime(s, errors="raise", dayfirst=False).strftime("%Y-%m-%d")
+    if re.match(r"^\d{1,2}[-/]\d{1,2}[-/]\d{4}", s):
+        return pd.to_datetime(s, errors="raise", dayfirst=True).strftime("%Y-%m-%d")
+    return pd.to_datetime(s, errors="raise").strftime("%Y-%m-%d")
+
+
+def format_currency_amount(amount: float, currency: str = "USD") -> str:
+    """Formats a numeric monetary amount using the confirmed dataset currency."""
+    curr = (currency or "USD").strip().upper()
+    if curr == "USD":
+        return f"-${abs(amount):,.2f}" if amount < 0 else f"${amount:,.2f}"
+    return f"{amount:,.2f} {curr}"
+
+
+class ColumnMappingRequiredError(ValueError):
+    """Raised when required CSV columns are missing, ambiguous, or collide after normalization."""
+
+    def __init__(
+        self,
+        missing_required: List[str],
+        available_columns: List[str],
+        auto_mapped: Optional[Dict[str, str]] = None,
+        suggested_mapping: Optional[Dict[str, str]] = None,
+        collisions: Optional[List[str]] = None,
+    ):
+        self.missing_required = missing_required
+        self.available_columns = available_columns
+        self.auto_mapped = auto_mapped or {}
+        self.suggested_mapping = suggested_mapping or {}
+        self.collisions = collisions or []
+        parts = [f"Dataset is missing required columns: {missing_required}"]
+        if self.collisions:
+            parts.append(f"Collisions detected: {self.collisions}")
+        super().__init__(" | ".join(parts))
 
 
 class RowLimitExceededError(ValueError):
@@ -61,6 +217,12 @@ class ProcessedDataset:
     snapshot_path: Optional[str] = None
     is_synthetic: bool = False
     dataset_type: str = "approved_synthetic"
+    original_columns: List[str] = field(default_factory=list)
+    column_mapping: Dict[str, str] = field(default_factory=dict)
+    currency: str = "USD"
+    available_analyses: List[str] = field(default_factory=list)
+    missing_optional_fields: List[str] = field(default_factory=list)
+    column_collisions: List[str] = field(default_factory=list)
 
 
 def sanitize_cell_value(val: Any) -> Any:
@@ -127,11 +289,51 @@ def is_production_mode() -> bool:
     return env == "production" or rm_env == "production" or rm_mode == "production" or is_render or is_railway
 
 
+def has_reverse_proxy_headers(headers: Optional[Mapping[str, Any]] = None) -> bool:
+    """Detects reverse-proxy forwarding or non-loopback Host headers so proxied traffic never receives local privileges."""
+    if headers is None:
+        try:
+            import streamlit as st
+            headers = getattr(getattr(st, "context", None), "headers", None)
+        except Exception:
+            headers = None
+    if not headers:
+        return False
+
+    norm = {str(k).strip().lower(): str(v).strip() for k, v in headers.items() if v is not None}
+    for proxy_hdr in ("x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "forwarded", "cf-connecting-ip", "true-client-ip", "via"):
+        if norm.get(proxy_hdr):
+            return True
+
+    real_ip = norm.get("x-real-ip", "").lower()
+    if real_ip and real_ip not in ("127.0.0.1", "::1", "localhost"):
+        return True
+
+    host = norm.get("host", "").lower()
+    if host:
+        host_only = host.split(":")[0].strip("[]")
+        if host_only and host_only not in ("127.0.0.1", "localhost", "::1"):
+            return True
+    return False
+
+
+def is_trusted_local_runtime(headers: Optional[Mapping[str, Any]] = None) -> bool:
+    """True only on non-production, strictly loopback-bound server without reverse-proxy headers."""
+    if is_production_mode():
+        return False
+    if not is_local_interface_bound():
+        return False
+    if has_reverse_proxy_headers(headers):
+        return False
+    return True
+
+
 def verify_approved_synthetic_dataset(
     csv_path_or_df: Any,
     raw_df: pd.DataFrame,
     force_test_mode: Optional[bool] = None,
     auth_token: Optional[str] = None,
+    request_headers: Optional[Mapping[str, Any]] = None,
 ) -> Tuple[bool, str]:
     """Enforces that unauthenticated public demo users can ONLY load approved bundled synthetic datasets.
 
@@ -151,8 +353,8 @@ def verify_approved_synthetic_dataset(
     local_dev_secret = os.getenv("RETAILMIND_LOCAL_DEV_SECRET")
     candidate_token = auth_token or os.getenv("RETAILMIND_AUTH_TOKEN")
 
-    # 1. Local Developer Testing Mode Authorization (Requires matching secret AND 127.0.0.1 loopback binding)
-    if local_dev_secret and candidate_token and candidate_token == local_dev_secret:
+    # 1. Trusted Local Mode Authorization (Requires matching secret AND 127.0.0.1 loopback binding)
+    if local_dev_secret and candidate_token and hmac.compare_digest(candidate_token, local_dev_secret):
         if not is_local_interface_bound():
             return False, (
                 "LOCAL_TESTING_REJECTED_PUBLIC_BINDING: Local testing mode is strictly restricted to "
@@ -162,21 +364,20 @@ def verify_approved_synthetic_dataset(
 
     # 2. Strict Organizational Server Authentication
     is_authenticated = bool(
-        verified_server_token and candidate_token and candidate_token == verified_server_token
+        verified_server_token and candidate_token and hmac.compare_digest(candidate_token, verified_server_token)
     )
     if is_authenticated:
         return True, ""
 
-    # 3. Production Cloud Deployment: Allow user CSV uploads in verified production environments
-    # while continuing to enforce 50k rows, 10MB, schema, sanitization, and session isolation.
-    # Note: force_test_mode is None ensures existing test suites passing force_test_mode=False
-    # continue to test unauthenticated demo mode behavior without interference.
-    if force_test_mode is None and is_production_mode():
-        return True, ""
+    # Note: ENVIRONMENT=production, RENDER=true, or local binding alone NEVER grant custom CSV upload privileges.
+    # Public Demo mode strictly restricts unauthenticated sessions to approved bundled synthetic datasets.
 
-    # Allow automated test suites unless strict test is requested
-    if force_test_mode is None and (os.getenv("RETAILMIND_ENV") in ("test", "testing") or "pytest" in sys.modules):
-        return True, ""
+    # Allow automated test suites or Trusted Local runtime (strictly loopback, non-production, non-proxied)
+    if force_test_mode is None:
+        if os.getenv("RETAILMIND_ENV") in ("test", "testing") or "pytest" in sys.modules:
+            return True, ""
+        if is_trusted_local_runtime(headers=request_headers):
+            return True, ""
 
     # Check 1: File loaded directly from approved sample_data/ directory
     if isinstance(csv_path_or_df, (str, Path)):
@@ -252,6 +453,19 @@ class DatasetManager:
         os.replace(temp_path, target_path)
 
     @classmethod
+    def _read_csv_path_with_fallback(cls, path: Path) -> pd.DataFrame:
+        """Reads a CSV file safely across UTF-8-SIG, UTF-8, Windows-1256 (Arabic), and Latin-1."""
+        last_err: Optional[Exception] = None
+        for enc in ("utf-8-sig", "utf-8", "cp1256", "latin-1"):
+            try:
+                return pd.read_csv(path, encoding=enc, dtype=str)
+            except UnicodeDecodeError as exc:
+                last_err = exc
+        if last_err:
+            raise last_err
+        return pd.read_csv(path, encoding="utf-8", dtype=str)
+
+    @classmethod
     def _save_registry_entry(
         cls,
         session_id: str,
@@ -260,6 +474,7 @@ class DatasetManager:
         user_id: str = "default_user",
         is_synthetic: bool = False,
         dataset_type: str = "approved_synthetic",
+        column_mapping: Optional[Dict[str, str]] = None,
     ) -> None:
         try:
             reg_file = cls.get_registry_file()
@@ -276,9 +491,10 @@ class DatasetManager:
                 "user_id": user_id,
                 "is_synthetic": is_synthetic,
                 "dataset_type": dataset_type,
+                "column_mapping": column_mapping or {},
                 "updated_at": datetime.now(timezone.utc).isoformat(),
             }
-            cls._atomic_write_file(reg_file, json.dumps(registry, indent=2))
+            cls._atomic_write_file(reg_file, json.dumps(registry, indent=2, ensure_ascii=False))
         except Exception:
             pass
 
@@ -309,6 +525,8 @@ class DatasetManager:
         user_id: Optional[str] = None,
         auth_token: Optional[str] = None,
         force_test_mode: Optional[bool] = None,
+        request_headers: Optional[Mapping[str, Any]] = None,
+        column_mapping: Optional[Dict[str, str]] = None,
     ) -> ProcessedDataset:
         """Loads, cleans, validates, and registers a dataset for a session.
 
@@ -334,11 +552,8 @@ class DatasetManager:
             if path.stat().st_size > 10 * 1024 * 1024:
                 raise ValueError("File exceeds 10 MB maximum allowed upload size.")
 
-            # Read CSV safely
-            try:
-                raw_df = pd.read_csv(path, encoding="utf-8", dtype=str)
-            except UnicodeDecodeError:
-                raw_df = pd.read_csv(path, encoding="latin-1", dtype=str)
+            # Read CSV safely across encodings
+            raw_df = cls._read_csv_path_with_fallback(path)
         elif isinstance(csv_path_or_df, pd.DataFrame):
             raw_df = csv_path_or_df.astype(str)
         else:
@@ -350,15 +565,21 @@ class DatasetManager:
 
         # Enforce approved synthetic dataset restriction in unauthenticated public demo mode
         is_compliant, reason = verify_approved_synthetic_dataset(
-            csv_path_or_df, raw_df, force_test_mode=force_test_mode, auth_token=auth_token
+            csv_path_or_df,
+            raw_df,
+            force_test_mode=force_test_mode,
+            auth_token=auth_token,
+            request_headers=request_headers,
         )
         if not is_compliant:
             logger.error("Dataset registration rejected: %s", reason)
             raise ValueError(reason)
 
-        processed = cls._process_raw_dataframe(raw_df)
         csv_text = raw_df.to_csv(index=False)
-        processed.fingerprint = hashlib.sha256(csv_text.encode("utf-8")).hexdigest()
+        fingerprint = hashlib.sha256(csv_text.encode("utf-8")).hexdigest()
+
+        processed = cls._process_raw_dataframe(raw_df, column_mapping=column_mapping)
+        processed.fingerprint = fingerprint
 
         # Atomic persistence of session snapshot for cross-process MCP synchronization
         snapshots_dir = cls.get_snapshots_dir()
@@ -386,6 +607,7 @@ class DatasetManager:
             user_id=effective_user,
             is_synthetic=processed.is_synthetic,
             dataset_type=processed.dataset_type,
+            column_mapping=processed.column_mapping,
         )
 
         return processed
@@ -404,12 +626,11 @@ class DatasetManager:
 
             # Reload from snapshot file
             if reg_path.exists():
-                try:
-                    raw_df = pd.read_csv(reg_path, encoding="utf-8", dtype=str)
-                except UnicodeDecodeError:
-                    raw_df = pd.read_csv(reg_path, encoding="latin-1", dtype=str)
-                processed = cls._process_raw_dataframe(raw_df)
-                processed.fingerprint = reg_fp
+                raw_df = cls._read_csv_path_with_fallback(reg_path)
+                loaded_fp = hashlib.sha256(raw_df.to_csv(index=False).encode("utf-8")).hexdigest()
+                saved_mapping = entry.get("column_mapping") if reg_fp and loaded_fp == reg_fp else None
+                processed = cls._process_raw_dataframe(raw_df, column_mapping=saved_mapping)
+                processed.fingerprint = reg_fp or loaded_fp
                 processed.snapshot_path = str(reg_path.resolve())
 
                 known_fps = cls.get_approved_synthetic_fingerprints()
@@ -480,25 +701,122 @@ class DatasetManager:
                 pass
 
     @classmethod
-    def _process_raw_dataframe(cls, raw_df: pd.DataFrame) -> ProcessedDataset:
+    def _resolve_column_mapping(
+        cls,
+        raw_columns: List[str],
+        explicit_mapping: Optional[Dict[str, str]] = None,
+    ) -> Tuple[Dict[str, str], List[str]]:
+        """Maps raw CSV headers to canonical roles and detects normalization collisions.
+
+        Returns (raw_to_canonical_mapping, collisions).
+        """
+        collisions: List[str] = []
+        norm_lookup: Dict[str, str] = {}
+        for role, aliases in CANONICAL_COLUMN_ALIASES.items():
+            for alias in aliases:
+                norm_lookup[normalize_header_token(alias)] = role
+
+        # Check raw header normalization collisions (e.g. 'Product' and 'product ')
+        seen_norm_headers: Dict[str, str] = {}
+        for col in raw_columns:
+            norm_c = normalize_header_token(col)
+            if norm_c in seen_norm_headers and seen_norm_headers[norm_c] != col:
+                collisions.append(f"'{seen_norm_headers[norm_c]}' and '{col}' normalize to '{norm_c}'")
+            else:
+                seen_norm_headers[norm_c] = col
+
+        raw_to_canonical: Dict[str, str] = {}
+        canonical_to_raw: Dict[str, str] = {}
+
+        # 1. Apply explicit user-confirmed mapping first (if provided)
+        if explicit_mapping:
+            for raw_col, target_role in explicit_mapping.items():
+                if not raw_col or not target_role:
+                    continue
+                if raw_col not in raw_columns:
+                    raise ValueError(f"Column mapping references unknown column '{raw_col}'.")
+                if target_role in canonical_to_raw and canonical_to_raw[target_role] != raw_col:
+                    collisions.append(
+                        f"Multiple columns mapped to '{target_role}': '{canonical_to_raw[target_role]}' and '{raw_col}'"
+                    )
+                raw_to_canonical[raw_col] = target_role
+                canonical_to_raw[target_role] = raw_col
+
+        # 2. Auto-map remaining unambiguous headers
+        for raw_col in raw_columns:
+            if raw_col in raw_to_canonical:
+                continue
+            norm_c = normalize_header_token(raw_col)
+            if norm_c in TOTAL_AMOUNT_EXCLUSIONS:
+                continue
+            role = norm_lookup.get(norm_c)
+            if role:
+                if role in canonical_to_raw and canonical_to_raw[role] != raw_col:
+                    collisions.append(
+                        f"Multiple columns auto-matched role '{role}': '{canonical_to_raw[role]}' and '{raw_col}'"
+                    )
+                else:
+                    raw_to_canonical[raw_col] = role
+                    canonical_to_raw[role] = raw_col
+
+        return raw_to_canonical, collisions
+
+    @classmethod
+    def _process_raw_dataframe(
+        cls,
+        raw_df: pd.DataFrame,
+        column_mapping: Optional[Dict[str, str]] = None,
+    ) -> ProcessedDataset:
         """Audits, normalizes, and segments rows into valid vs quarantined.
 
-        Enforces strict numeric finiteness (rejecting NaN, Infinity, -Infinity) while
-        preserving legitimate negative returns (quantity < 0).
+        Supports Arabic/English headers, bilingual numerals/dates, single-currency detection,
+        and preserves all original/extra columns.
         """
         issues: List[ValidationIssue] = []
 
-        # Standardize column headers: lowercase, stripped
-        raw_df.columns = [c.strip().lower() for c in raw_df.columns]
+        # Preserve original cleaned column names (strip BOM and surrounding spaces)
+        original_columns = [str(c).lstrip("\ufeff").strip() for c in raw_df.columns]
+        working_raw_df = raw_df.copy()
+        working_raw_df.columns = original_columns
+
+        raw_to_canonical, collisions = cls._resolve_column_mapping(original_columns, column_mapping)
+
+        required_cols = ["date", "product", "quantity", "unit_price"]
+        mapped_roles = set(raw_to_canonical.values())
+        missing_required_cols = [c for c in required_cols if c not in mapped_roles]
+        if missing_required_cols or collisions:
+            raise ColumnMappingRequiredError(
+                missing_required=missing_required_cols,
+                available_columns=original_columns,
+                auto_mapped=raw_to_canonical,
+                collisions=collisions,
+            )
+
+        # Rename mapped columns to canonical names; lowercase ASCII-only extra columns for compatibility
+        new_cols: List[str] = []
+        for orig_c in original_columns:
+            if orig_c in raw_to_canonical:
+                new_cols.append(raw_to_canonical[orig_c])
+            else:
+                new_cols.append(orig_c.lower() if orig_c.isascii() else orig_c)
+
+        working_raw_df.columns = new_cols
 
         # Sanitize all text cells against formula injection
-        cleaned_df = raw_df.map(sanitize_cell_value)
+        cleaned_df = working_raw_df.map(sanitize_cell_value)
 
-        # Check required columns
-        required_cols = ["date", "product", "quantity", "unit_price"]
-        missing_required_cols = [c for c in required_cols if c not in cleaned_df.columns]
-        if missing_required_cols:
-            raise ValueError(f"Dataset is missing required columns: {missing_required_cols}")
+        # Check optional currency column if present
+        detected_currencies: set = set()
+        for c_col in ("currency", "العملة", "العمله"):
+            if c_col in cleaned_df.columns:
+                for val in cleaned_df[c_col].dropna().astype(str):
+                    tok = val.strip().lower()
+                    if tok and tok not in ("nan", "none", "null"):
+                        mapped_curr = _CURRENCY_TOKEN_MAP.get(tok)
+                        if mapped_curr:
+                            detected_currencies.add(mapped_curr)
+                        elif re.match(r"^[a-z]{3}$", tok):
+                            detected_currencies.add(tok.upper())
 
         valid_indices: List[int] = []
         quarantined_indices: List[int] = []
@@ -519,7 +837,7 @@ class DatasetManager:
                 issues.append(ValidationIssue(idx, "MISSING_REQUIRED_FIELD", "product", "Product name is empty or null"))
                 row_has_issue = True
 
-            # 2. Date check (ISO-8601 YYYY-MM-DD or standard parseable)
+            # 2. Date check (ISO-8601, slash/dash, and Arabic-digit dates)
             date_raw = str(row.get("date", "")).strip()
             parsed_date_val = None
             if not date_raw or date_raw.lower() in ("nan", "none", "null", "nat"):
@@ -527,17 +845,16 @@ class DatasetManager:
                 row_has_issue = True
             else:
                 try:
-                    parsed_dt = pd.to_datetime(date_raw, errors="raise")
-                    parsed_date_val = parsed_dt.strftime("%Y-%m-%d")
+                    parsed_date_val = parse_flexible_date(date_raw)
                 except Exception:
-                    issues.append(ValidationIssue(idx, "INVALID_DATE_FORMAT", "date", f"Value '{date_raw}' failed ISO-8601 parsing"))
+                    issues.append(ValidationIssue(idx, "INVALID_DATE_FORMAT", "date", f"Value '{date_raw}' failed date parsing"))
                     row_has_issue = True
 
             # 3. Quantity check (numeric, non-zero, finite; negative allowed for returns)
             qty_raw = str(row.get("quantity", "")).strip()
             parsed_qty_val = None
             try:
-                parsed_qty = float(qty_raw)
+                parsed_qty = float(normalize_numeric_string(qty_raw))
                 if not math.isfinite(parsed_qty):
                     issues.append(ValidationIssue(idx, "NON_FINITE_NUMERIC", "quantity", f"Quantity '{qty_raw}' is non-finite (NaN/Infinity)"))
                     row_has_issue = True
@@ -550,11 +867,14 @@ class DatasetManager:
                 issues.append(ValidationIssue(idx, "INVALID_NUMERIC", "quantity", f"Quantity '{qty_raw}' is not a valid number"))
                 row_has_issue = True
 
-            # 4. Unit Price check (numeric, >= 0, finite)
+            # 4. Unit Price check (numeric, >= 0, finite, optional single-currency token)
             price_raw = str(row.get("unit_price", "")).strip()
             parsed_price_val = None
             try:
-                parsed_price = float(price_raw)
+                p_curr, p_num_str = extract_currency_and_numeric_str(price_raw)
+                if p_curr:
+                    detected_currencies.add(p_curr)
+                parsed_price = float(p_num_str)
                 if not math.isfinite(parsed_price):
                     issues.append(ValidationIssue(idx, "NON_FINITE_NUMERIC", "unit_price", f"Unit price '{price_raw}' is non-finite (NaN/Infinity)"))
                     row_has_issue = True
@@ -573,7 +893,10 @@ class DatasetManager:
                 cost_raw = str(row.get("unit_cost", "")).strip()
                 if cost_raw and cost_raw.lower() not in ("nan", "none", "null", ""):
                     try:
-                        cost_num = float(cost_raw)
+                        c_curr, c_num_str = extract_currency_and_numeric_str(cost_raw)
+                        if c_curr:
+                            detected_currencies.add(c_curr)
+                        cost_num = float(c_num_str)
                         if not math.isfinite(cost_num):
                             issues.append(ValidationIssue(idx, "NON_FINITE_NUMERIC", "unit_cost", f"Unit cost '{cost_raw}' is non-finite (NaN/Infinity)"))
                             row_has_issue = True
@@ -595,7 +918,15 @@ class DatasetManager:
                 parsed_unit_prices.append(parsed_price_val)
                 parsed_unit_costs.append(parsed_cost_val)
 
+        if len(detected_currencies) > 1:
+            raise ValueError(
+                f"MIXED_CURRENCIES_UNSUPPORTED: Multiple currencies detected {sorted(detected_currencies)}. "
+                "Cannot combine or convert multiple currencies in one dataset."
+            )
+        confirmed_currency = next(iter(detected_currencies)) if detected_currencies else "USD"
+
         # Create valid DataFrame with strongly typed columns
+        deduplicated_count = 0
         if valid_indices:
             valid_df = cleaned_df.loc[valid_indices].copy()
             valid_df["date"] = parsed_dates
@@ -603,6 +934,24 @@ class DatasetManager:
             valid_df["unit_price"] = parsed_unit_prices
             if has_cost_col:
                 valid_df["unit_cost"] = parsed_unit_costs
+
+            # Deduplicate per CSV Data Contract Section 3.B:
+            # If order_id is present and non-empty, rows with duplicate order_id AND identical
+            # line contents are deduplicated (first occurrence kept). Multi-item orders (same
+            # order_id, differing line items) and rows without order_id are preserved.
+            dedup_cols = [c for c in valid_df.columns if c not in ("line_revenue", "line_profit")]
+            if "order_id" in valid_df.columns and len(valid_df) > 0:
+                order_vals = valid_df["order_id"].astype(str).str.strip()
+                has_order_id = ~order_vals.str.lower().isin(("", "nan", "none", "null"))
+                dup_mask = valid_df.duplicated(subset=dedup_cols, keep="first") & has_order_id
+                deduplicated_count = int(dup_mask.sum())
+                if deduplicated_count > 0:
+                    logger.info(
+                        "Deduplicated %d exact duplicate row(s) sharing order_id and line contents.",
+                        deduplicated_count,
+                    )
+                    valid_df = valid_df.loc[~dup_mask].copy()
+
             # Deterministic calculated column
             valid_df["line_revenue"] = valid_df["quantity"] * valid_df["unit_price"]
         else:
@@ -610,8 +959,10 @@ class DatasetManager:
 
         quarantined_df = cleaned_df.loc[quarantined_indices].copy() if quarantined_indices else pd.DataFrame(columns=cleaned_df.columns)
 
-        # Check duplicates
-        duplicate_count = int(raw_df.duplicated().sum())
+        # Check duplicates (total raw duplicates / potential duplicates without order_id)
+        raw_dup_count = int(raw_df.duplicated().sum())
+        remaining_dup_count = int(valid_df.duplicated(subset=[c for c in valid_df.columns if c not in ("line_revenue", "line_profit")]).sum()) if len(valid_df) > 0 else 0
+        duplicate_count = max(raw_dup_count, deduplicated_count + remaining_dup_count)
 
         # Check profit availability (must have cost for 100% of valid rows)
         has_cost_data = False
@@ -625,6 +976,27 @@ class DatasetManager:
         if len(valid_df) > 0 and "date" in valid_df.columns:
             date_range = (str(valid_df["date"].min()), str(valid_df["date"].max()))
 
+        # Determine available analyses & missing optional fields
+        missing_optional = [c for c in ("unit_cost", "category", "region", "order_id") if c not in cleaned_df.columns]
+        available_analyses = [
+            "sales_summary",
+            "product_ranking",
+            "period_comparison",
+            "anomaly_detection",
+            "dynamic_query",
+        ]
+        if has_cost_data:
+            available_analyses.append("profit_and_margin")
+        if len(valid_df) > 0 and (valid_df["quantity"] < 0).any():
+            available_analyses.append("returns_analysis")
+        extra_dims = [
+            c for c in valid_df.columns
+            if c not in ("date", "quantity", "unit_price", "unit_cost", "line_revenue", "line_profit")
+            and not classify_column_sensitivity(c)
+        ]
+        if extra_dims:
+            available_analyses.append("segmentation")
+
         return ProcessedDataset(
             raw_df=cleaned_df,
             valid_df=valid_df,
@@ -633,4 +1005,10 @@ class DatasetManager:
             has_cost_data=has_cost_data,
             duplicate_rows_count=duplicate_count,
             date_range=date_range,
+            original_columns=original_columns,
+            column_mapping=raw_to_canonical,
+            currency=confirmed_currency,
+            available_analyses=available_analyses,
+            missing_optional_fields=missing_optional,
+            column_collisions=collisions,
         )

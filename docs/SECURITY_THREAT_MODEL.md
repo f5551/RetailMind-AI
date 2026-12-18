@@ -133,6 +133,18 @@ The core security mission of RetailMind AI is:
   - Audit logging occurs in immediate synchronous transactions.
   - Limitations: The local SQLite audit log is stored on the host filesystem and is not cryptographically immutable against a root OS attacker with raw disk access. Remote write-once logging (WORM) or centralized SIEM streaming is recommended for enterprise production.
 
+### 3.7 Two-Mode File Upload Policy (Public Demo vs. Trusted Local)
+- **Public Demo Mode (Default / Cloud & Unauthenticated):**
+  - Strictly permits **only** approved bundled synthetic datasets (`sample_data/*.csv`, e.g., `synthetic_sales.csv`) verified by SHA-256 fingerprint.
+  - Custom CSV uploads are rejected (`UNAUTHENTICATED_DEMO_RESTRICTION`). Environment flags such as `ENVIRONMENT=production`, `RENDER=true`, or running on localhost **alone** never grant custom upload privileges.
+- **Trusted Local Mode:**
+  - Permits custom CSV uploads **only** when both conditions hold:
+    1. Server is bound to a loopback interface (`127.0.0.1`, `localhost`, or `::1`), AND
+    2. An explicit secret (`RETAILMIND_LOCAL_DEV_SECRET`, or organizational `RETAILMIND_SERVER_AUTH_SECRET`) is configured and matched via constant-time comparison (`hmac.compare_digest`).
+  - All ingestion guardrails remain enforced: `.csv` extension only, `<= 10 MB`, `<= 50,000` rows, required schema validation, formula sanitization, and session isolation.
+- **External LLM Transmission Notice:**
+  - Enabling **Trusted Local** file upload does **not** make AI reasoning offline. Queries, schema summaries, and deterministic tool observations are still transmitted to the external Google Gemini API (`TRUST ZONE 3`). Never upload regulated or confidential production PII.
+
 ---
 
 ## 4. Principle of Least Privilege & Fail-Closed Design
@@ -140,3 +152,16 @@ The core security mission of RetailMind AI is:
 1. **Default Deny:** All state-changing or write actions are denied by default.
 2. **Fail Closed:** If the authorization service, ticket store, or database is unavailable or raises an exception, the tool call immediately terminates with `PERMISSION_DENIED`.
 3. **No Dynamic Execution:** No `eval()`, `exec()`, or unconstrained SQL queries exist in any tool or handler. All database queries use parameterized SQL (`?`).
+
+---
+
+## 5. Phase 5.2 Security Audit Findings & Deployment Readiness
+
+### Proven Vulnerabilities Remediated in Phase 5.2
+1. **Concurrent Capability Ticket Race (Medium -> Fixed):** `AuthorizationService.verify_and_consume_ticket` now performs an atomic conditional update (`UPDATE auth_tickets SET is_used = 1 WHERE ticket_id = ? AND is_used = 0;` with `rowcount == 1`), preventing concurrent double-consumption.
+2. **Report Path Containment Prefix Fallback (Low -> Fixed):** Removed `str.startswith()` fallback in `generate_report` (`src/retailmind/tools/implementations.py`) and report downloads (`app.py`), enforcing strict `Path.is_relative_to()`.
+
+### Deployment Readiness Classification (Updated Phase 5.5.3 + Simplified Local Upload)
+- **Trusted Local (`127.0.0.1`):** **READY** — Automatic direct CSV upload on strictly local loopback (`127.0.0.1`/`localhost`/`::1`, non-production, zero reverse-proxy headers `X-Forwarded-*`/`Forwarded`/`CF-Connecting-IP`/`Via` or non-loopback `Host`) without requiring an end-user secret drawer, while developer audit view (`?view=audit`) remains gated by secret auth (`403` fail-closed), atomic capability tickets, bounded LLM/MCP timeouts, `Retry-After` handling, and SQLite isolation.
+- **Public Demo (Unauthenticated, Single-Instance):** **READY (Restricted, Single-Replica)** — Arbitrary CSV uploads blocked (`UNAUTHENTICATED_DEMO_RESTRICTION`); only bundled synthetic datasets (`sample_data/`) allowed; developer audit view fails closed (`403`); server-side atomic SQLite `PublicDemoQuotaGuard` enforces `$0.50` UTC daily spend cap, `10` tasks/session/day, `3` concurrent tasks, and fail-closed behavior. **Constraint:** Requires single-instance deployment with persistent `RETAILMIND_DATA_DIR` volume; multi-replica deployments without a shared store would multiply per-instance quotas.
+- **Commercial Multi-Tenant SaaS:** **NOT READY WITHOUT EXTERNAL IAM** — Current tenant isolation relies on host-process identity (`RETAILMIND_CALLER_USER_ID`) and Streamlit session state, not an external OAuth2/OIDC provider, Redis/external distributed quota store, or per-tenant encrypted database.

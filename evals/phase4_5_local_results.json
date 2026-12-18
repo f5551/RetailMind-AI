@@ -1,0 +1,15 @@
+{
+  "phase": "4.5",
+  "live_executed": false,
+  "network_blocked": true,
+  "samples_dir": "C:\\Users\\HP\\Desktop\\RetailMind A\\evals\\phase4_5_samples",
+  "verified": {
+    "bilingual_md_csv": true,
+    "independent_math_parity": true,
+    "preview_to_file_sha256_binding": true,
+    "period_missing_cost_returns_reports": true,
+    "evidence_backed_recommendations": true,
+    "ungrounded_and_unbacked_claims_blocked": true,
+    "mcp_approval_tamper_swap_replay_cross_session": true
+  }
+}

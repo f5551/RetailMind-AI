@@ -218,15 +218,12 @@ def test_check_developer_authorization_does_not_fall_back_to_global_auth_token()
 
 
 def test_csv_uploader_uses_constant_time_digest_comparison():
-    """P1 Verification: app.py CSV uploader must use hmac.compare_digest for secret comparison."""
+    """P1 Verification: app.py end-user uploader has no secret prompt and remaining dev auth uses hmac.compare_digest."""
     app_code = (WORKSPACE_ROOT / "app.py").read_text(encoding="utf-8")
-    
-    # Check that v3_secret_input == configured_secret is NOT present
-    assert "v3_secret_input == configured_secret" not in app_code, (
-        "TIMING VULNERABILITY: v3_secret_input uses direct string equality instead of hmac.compare_digest"
-    )
-    assert "hmac.compare_digest(v3_secret_input, configured_secret)" in app_code or \
-           "hmac.compare_digest(v3_secret_input.strip(), configured_secret)" in app_code
+
+    assert "v3_secret_input" not in app_code, "End-user CSV uploader should not prompt for developer secret."
+    assert "== configured_secret" not in app_code, "Direct string equality against configured_secret is forbidden."
+    assert "hmac.compare_digest(" in app_code and "configured_secret)" in app_code
 
 
 def test_audit_forbidden_screen_checks_local_interface_binding():

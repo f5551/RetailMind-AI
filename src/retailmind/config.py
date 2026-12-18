@@ -32,6 +32,22 @@ class Settings:
     budget_per_task_usd: float = float(os.getenv("BUDGET_PER_TASK_USD", "0.10"))
     permission_policy: str = os.getenv("PERMISSION_POLICY", "ask_on_write")
 
+    # Operational Timeouts & Bounded Retries
+    llm_call_timeout_seconds: float = float(os.getenv("LLM_CALL_TIMEOUT_SECONDS", "30.0"))
+    task_timeout_seconds: float = float(os.getenv("TASK_TIMEOUT_SECONDS", "120.0"))
+    mcp_connect_timeout_seconds: float = float(os.getenv("MCP_CONNECT_TIMEOUT_SECONDS", "15.0"))
+    mcp_call_timeout_seconds: float = float(os.getenv("MCP_CALL_TIMEOUT_SECONDS", "30.0"))
+    llm_max_retries: int = int(os.getenv("LLM_MAX_RETRIES", "2"))
+    estimated_worst_case_call_usd: float = float(os.getenv("ESTIMATED_WORST_CASE_CALL_USD", "0.0040"))
+
+    # Server-Side Public Demo Shared Quota & Concurrency Guardrails
+    public_demo_daily_budget_usd: float = float(os.getenv("PUBLIC_DEMO_DAILY_BUDGET_USD", "0.50"))
+    public_demo_max_tasks_per_session_day: int = int(os.getenv("PUBLIC_DEMO_MAX_TASKS_PER_SESSION_DAY", "10"))
+    public_demo_max_concurrent_tasks: int = int(os.getenv("PUBLIC_DEMO_MAX_CONCURRENT_TASKS", "3"))
+    public_demo_rate_limit_window_seconds: int = int(os.getenv("PUBLIC_DEMO_RATE_LIMIT_WINDOW_SECONDS", "10"))
+    public_demo_rate_limit_max_requests: int = int(os.getenv("PUBLIC_DEMO_RATE_LIMIT_MAX_REQUESTS", "30"))
+    public_demo_active_task_ttl_seconds: int = int(os.getenv("PUBLIC_DEMO_ACTIVE_TASK_TTL_SECONDS", "180"))
+
     # Pricing (Official Gemini API Standard paid-tier reference rates per 1M tokens)
     # Source: https://ai.google.dev/gemini-api/docs/pricing (Verified: 2026-11-03)
     # Input: $0.25 / 1M, Output (including thinking): $1.50 / 1M, Cached prompt: $0.025 / 1M
@@ -64,6 +80,12 @@ class Settings:
         custom = os.getenv("RETAILMIND_DATA_DIR")
         base = Path(custom).resolve() if custom else (self.workspace_root / "data").resolve()
         return base / os.getenv("SQLITE_DB_NAME", "retailmind.db")
+
+    @property
+    def quota_db_path(self) -> Path:
+        custom = os.getenv("RETAILMIND_DATA_DIR")
+        base = Path(custom).resolve() if custom else (self.workspace_root / "data").resolve()
+        return base / "quota_guard.db"
 
 
 settings = Settings()

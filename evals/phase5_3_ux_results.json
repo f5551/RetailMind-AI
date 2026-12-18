@@ -1,0 +1,104 @@
+{
+  "status": "PASSED",
+  "timings_ms": {
+    "initial_welcome_load_ms": 5206.6,
+    "sample_dataset_load_ms": 4460.0,
+    "period_filter_ms": 1574.5,
+    "nav_to_agent_ms": 1268.9,
+    "nav_to_dataset_ms": 1265.0,
+    "nav_to_reports_ms": 1264.3,
+    "report_approve_generate_ms": 3524.8,
+    "nav_to_memory_ms": 1240.7,
+    "nav_to_settings_ms": 1244.7,
+    "nav_to_help_ms": 1277.6,
+    "nav_to_audit_ms": 1262.4
+  },
+  "viewport_checks": [
+    {
+      "viewport": 320,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    },
+    {
+      "viewport": 360,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    },
+    {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    },
+    {
+      "viewport": 430,
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    },
+    {
+      "viewport": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    },
+    {
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    },
+    {
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0,
+      "dir": "ltr",
+      "appBg": "rgb(243, 246, 247)",
+      "rawPre": 0,
+      "hasRawHtml": false,
+      "unlabeledInputs": 0
+    }
+  ],
+  "dark_theme_bg": "rgb(11, 25, 21)",
+  "auto_dark_theme_bg": "rgb(11, 25, 21)",
+  "english_dir": "ltr",
+  "keyboard_focus_verified": true,
+  "concurrent_downloads": {
+    "session_a": "تقرير_أداء_المبيعات_20261204_231237_96f206.md",
+    "session_b": "تقرير_أداء_المبيعات_20261204_231238_ded3f7.md"
+  },
+  "findings": []
+}

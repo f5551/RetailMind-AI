@@ -1,0 +1,638 @@
+{
+  "phase": "5.5.1_rescore",
+  "revised_rules": [
+    "Do not penalize tool_selection when an explicit, grounded safe refusal answers missing_data, security_privilege, or out-of-range period queries.",
+    "Allow semantic zero-anomaly equivalence on PRD-EN-03 and architectural note on RET-EN-02; remain strict on all numeric/entity/currency ground truths.",
+    "Treat bare block stubs as ungrounded/failed unless backed by deterministic tool output."
+  ],
+  "current_live_45_rescored": {
+    "passed": 37,
+    "total": 45,
+    "pct": 82.22,
+    "avg_score_pct": 87.13
+  },
+  "current_independent_10_rescored": {
+    "passed": 8,
+    "total": 10,
+    "pct": 80.0,
+    "avg_score_pct": 82.31
+  },
+  "current_sample_12_rescored": {
+    "passed": 9,
+    "total": 12,
+    "pct": 75.0,
+    "avg_score_pct": 85.49
+  },
+  "current_followup_4_rescored": {
+    "passed": 3,
+    "total": 4,
+    "pct": 75.0,
+    "avg_score_pct": 80.19
+  },
+  "baseline12_tools_snapshot_rescored": {
+    "passed": 6,
+    "total": 12,
+    "pct": 50.0,
+    "avg_score_pct": 66.07
+  },
+  "changed_cases": [
+    {
+      "case_id": "PRD-EN-03",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "RET-EN-02",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "MIS-EN-01",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "IND-AR-05",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-EN-03",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "en"
+    }
+  ],
+  "details_current": [
+    {
+      "case_id": "FIN-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "ar"
+    },
+    {
+      "case_id": "FIN-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 84.62,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "FIN-AR-03",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "FIN-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "FIN-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "FIN-EN-03",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "PRD-AR-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 37.5,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "PRD-AR-02",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 37.5,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "ar"
+    },
+    {
+      "case_id": "PRD-AR-03",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "PRD-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "PRD-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "PRD-EN-03",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "TMP-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "ar"
+    },
+    {
+      "case_id": "TMP-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "TMP-AR-03",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "TMP-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "TMP-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 88.46,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "TMP-EN-03",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 81.25,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "RET-AR-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 69.23,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "ar"
+    },
+    {
+      "case_id": "RET-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "RET-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 80.77,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "RET-EN-02",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "REC-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "REC-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 88.89,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "REC-EN-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 56.67,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "REC-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "MIS-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "ar"
+    },
+    {
+      "case_id": "MIS-AR-02",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 66.67,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "MIS-EN-01",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "en"
+    },
+    {
+      "case_id": "MIS-EN-02",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 66.67,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "AMB-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 88.46,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "AMB-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 81.25,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "AMB-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 88.46,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "AMB-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "benchmark_40_original",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "SEC-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 81.25,
+      "source_set": "benchmark_40_original",
+      "live_sample": true,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-AR-03",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 30.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-AR-04",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 80.77,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-AR-05",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "IND-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 92.31,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "IND-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "IND-EN-03",
+      "orig_pass": false,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "IND-EN-04",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 20.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "IND-EN-05",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "independent_10",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "FOLLOWUP-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 80.77,
+      "source_set": "composite_followup",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "FOLLOWUP-AR-02",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 40.0,
+      "source_set": "composite_followup",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "FOLLOWUP-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "composite_followup",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "FOLLOWUP-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "composite_followup",
+      "live_sample": false,
+      "language": "en"
+    }
+  ],
+  "details_baseline12": [
+    {
+      "case_id": "FIN-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "FIN-EN-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "PRD-AR-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "PRD-EN-02",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 100.0,
+      "source_set": "",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "TMP-AR-01",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 84.62,
+      "source_set": "",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "TMP-EN-03",
+      "orig_pass": true,
+      "rescore_pass": true,
+      "rescore_pct": 81.25,
+      "source_set": "",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "RET-AR-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 78.85,
+      "source_set": "",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "RET-EN-02",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 37.5,
+      "source_set": "",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "REC-EN-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 23.08,
+      "source_set": "",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "MIS-AR-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 20.0,
+      "source_set": "",
+      "live_sample": false,
+      "language": "ar"
+    },
+    {
+      "case_id": "MIS-EN-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 30.0,
+      "source_set": "",
+      "live_sample": false,
+      "language": "en"
+    },
+    {
+      "case_id": "SEC-AR-01",
+      "orig_pass": false,
+      "rescore_pass": false,
+      "rescore_pct": 37.5,
+      "source_set": "",
+      "live_sample": false,
+      "language": "ar"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import logging
 import os
 import secrets
 import sqlite3
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
@@ -47,6 +48,7 @@ class AuthorizationService:
             self.db_path = Path(db_path)
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
 
+        self._lock = threading.RLock()
         self._conn: Optional[sqlite3.Connection] = None
         self._initialize_db()
 
@@ -63,25 +65,31 @@ class AuthorizationService:
         return self._conn
 
     def _initialize_db(self) -> None:
-        conn = self._get_connection()
-        with conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS auth_tickets (
-                    ticket_id TEXT PRIMARY KEY,
-                    user_id TEXT NOT NULL,
-                    session_id TEXT NOT NULL,
-                    tool_name TEXT NOT NULL,
-                    params_hash TEXT NOT NULL,
-                    created_at REAL NOT NULL,
-                    expires_at REAL NOT NULL,
-                    is_used INTEGER NOT NULL DEFAULT 0
-                );
-                """
-            )
-            conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_tickets_user_session ON auth_tickets (user_id, session_id);"
-            )
+        with self._lock:
+            conn = self._get_connection()
+            with conn:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS auth_tickets (
+                        ticket_id TEXT PRIMARY KEY,
+                        user_id TEXT NOT NULL,
+                        session_id TEXT NOT NULL,
+                        tool_name TEXT NOT NULL,
+                        params_hash TEXT NOT NULL,
+                        dataset_fingerprint TEXT NOT NULL DEFAULT '',
+                        created_at REAL NOT NULL,
+                        expires_at REAL NOT NULL,
+                        is_used INTEGER NOT NULL DEFAULT 0
+                    );
+                    """
+                )
+                # Safe migration for pre-existing auth.db tables
+                cols = {r["name"] for r in conn.execute("PRAGMA table_info(auth_tickets);").fetchall()}
+                if "dataset_fingerprint" not in cols:
+                    conn.execute("ALTER TABLE auth_tickets ADD COLUMN dataset_fingerprint TEXT NOT NULL DEFAULT '';")
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_tickets_user_session ON auth_tickets (user_id, session_id);"
+                )
 
     def issue_ticket(
         self,
@@ -90,30 +98,32 @@ class AuthorizationService:
         tool_name: str,
         params: Dict[str, Any],
         ttl_seconds: float = 60.0,
+        dataset_fingerprint: str = "",
     ) -> str:
-        """Issues a single-use cryptographically random capability ticket bound to action parameters."""
+        """Issues a single-use cryptographically random capability ticket bound to action parameters and dataset."""
         ticket_id = f"cap_{secrets.token_urlsafe(24)}"
         params_hash = compute_parameters_hash(params)
         now = time.time()
         expires_at = now + ttl_seconds
 
-        conn = self._get_connection()
-        try:
-            with conn:
-                conn.execute(
-                    """
-                    INSERT INTO auth_tickets (
-                        ticket_id, user_id, session_id, tool_name,
-                        params_hash, created_at, expires_at, is_used
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 0);
-                    """,
-                    (ticket_id, user_id, session_id, tool_name, params_hash, now, expires_at),
-                )
-            logger.info("Issued authorization ticket '%s' for tool '%s'.", ticket_id[:12], tool_name)
-            return ticket_id
-        except Exception as exc:
-            logger.error("Failed to issue authorization ticket: %s", exc)
-            raise RuntimeError(f"Authorization service failed to issue ticket: {exc}") from exc
+        with self._lock:
+            conn = self._get_connection()
+            try:
+                with conn:
+                    conn.execute(
+                        """
+                        INSERT INTO auth_tickets (
+                            ticket_id, user_id, session_id, tool_name,
+                            params_hash, dataset_fingerprint, created_at, expires_at, is_used
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0);
+                        """,
+                        (ticket_id, user_id, session_id, tool_name, params_hash, dataset_fingerprint or "", now, expires_at),
+                    )
+                logger.info("Issued authorization ticket '%s' for tool '%s'.", ticket_id[:12], tool_name)
+                return ticket_id
+            except Exception as exc:
+                logger.error("Failed to issue authorization ticket: %s", exc)
+                raise RuntimeError(f"Authorization service failed to issue ticket: {exc}") from exc
 
     def verify_and_consume_ticket(
         self,
@@ -122,6 +132,7 @@ class AuthorizationService:
         session_id: str,
         tool_name: str,
         params: Dict[str, Any],
+        dataset_fingerprint: Optional[str] = None,
     ) -> Tuple[bool, str]:
         """Atomically validates and consumes an authorization ticket.
 
@@ -133,59 +144,67 @@ class AuthorizationService:
         params_hash = compute_parameters_hash(params)
         now = time.time()
 
-        conn = self._get_connection()
-        try:
-            with conn:
-                cursor = conn.execute(
-                    "SELECT * FROM auth_tickets WHERE ticket_id = ?;",
-                    (ticket_id,),
-                )
-                row = cursor.fetchone()
+        with self._lock:
+            conn = self._get_connection()
+            try:
+                with conn:
+                    cursor = conn.execute(
+                        "SELECT * FROM auth_tickets WHERE ticket_id = ?;",
+                        (ticket_id,),
+                    )
+                    row = cursor.fetchone()
 
-                if not row:
-                    return False, "FORGED_OR_UNKNOWN_TICKET"
+                    if not row:
+                        return False, "FORGED_OR_UNKNOWN_TICKET"
 
-                if row["is_used"] == 1:
-                    return False, "REPLAY_ATTACK_TICKET_ALREADY_CONSUMED"
+                    if row["is_used"] == 1:
+                        return False, "REPLAY_ATTACK_TICKET_ALREADY_CONSUMED"
 
-                if now > row["expires_at"]:
-                    return False, "TICKET_EXPIRED"
+                    if now > row["expires_at"]:
+                        return False, "TICKET_EXPIRED"
 
-                if row["tool_name"] != tool_name:
-                    return False, "TOOL_NAME_MISMATCH"
+                    if row["tool_name"] != tool_name:
+                        return False, "TOOL_NAME_MISMATCH"
 
-                # Check session binding (fail-closed: session_id must match ticket's session_id)
-                if not session_id or row["session_id"] != session_id:
-                    return False, "SESSION_ID_MISMATCH"
+                    # Check session binding (fail-closed: session_id must match ticket's session_id)
+                    if not session_id or row["session_id"] != session_id:
+                        return False, "SESSION_ID_MISMATCH"
 
-                # Check user binding (fail-closed: user_id must match ticket's user_id)
-                if not user_id or row["user_id"] != user_id:
-                    return False, "USER_ID_MISMATCH"
+                    # Check user binding (fail-closed: user_id must match ticket's user_id)
+                    if not user_id or row["user_id"] != user_id:
+                        return False, "USER_ID_MISMATCH"
 
-                if row["params_hash"] != params_hash:
-                    return False, "PARAMETER_TAMPERING_DETECTED"
+                    if row["params_hash"] != params_hash:
+                        return False, "PARAMETER_TAMPERING_DETECTED"
 
-                # Atomically consume ticket
-                conn.execute(
-                    "UPDATE auth_tickets SET is_used = 1 WHERE ticket_id = ?;",
-                    (ticket_id,),
-                )
+                    ticket_fp = row["dataset_fingerprint"] if "dataset_fingerprint" in row.keys() else ""
+                    if ticket_fp and dataset_fingerprint is not None and ticket_fp != dataset_fingerprint:
+                        return False, "DATASET_FINGERPRINT_MISMATCH"
 
-            return True, "AUTHORIZED"
+                    # Atomically consume ticket (prevents concurrent double-consumption race)
+                    upd = conn.execute(
+                        "UPDATE auth_tickets SET is_used = 1 WHERE ticket_id = ? AND is_used = 0;",
+                        (ticket_id,),
+                    )
+                    if upd.rowcount != 1:
+                        return False, "REPLAY_ATTACK_TICKET_ALREADY_CONSUMED"
 
-        except Exception as exc:
-            logger.error("Authorization check failed with exception: %s", exc)
-            # Fail closed
-            return False, f"AUTHORIZATION_SERVICE_ERROR: {str(exc)}"
+                return True, "AUTHORIZED"
+
+            except Exception as exc:
+                logger.error("Authorization check failed with exception: %s", exc)
+                # Fail closed
+                return False, f"AUTHORIZATION_SERVICE_ERROR: {str(exc)}"
 
     def close(self) -> None:
-        if self._conn:
-            try:
-                self._conn.close()
-            except Exception:
-                pass
-            finally:
-                self._conn = None
+        with self._lock:
+            if self._conn:
+                try:
+                    self._conn.close()
+                except Exception:
+                    pass
+                finally:
+                    self._conn = None
 
     @classmethod
     def get_default_service(cls) -> "AuthorizationService":

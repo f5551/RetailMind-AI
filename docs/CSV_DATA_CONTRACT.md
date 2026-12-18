@@ -25,8 +25,12 @@ A valid sales dataset must provide the four required columns. Optional columns e
 
 To ensure predictable latency, memory safety, and prevent Denial of Service (DoS):
 
+- **File Type**: `.csv` extension only (`load_dataset_from_bytes` rejects non-CSV filenames).
 - **Maximum File Size**: 10 MB (Megabytes). Files exceeding this limit are rejected at upload before parsing.
 - **Maximum Row Count**: 50,000 rows. Files exceeding 50,000 rows are rejected with a clear message requesting filtering or sampled upload.
+- **Two-Mode Upload Policy**:
+  - **Public Demo**: Approved bundled synthetic datasets (`sample_data/*.csv`) only; `ENVIRONMENT=production` or local binding alone does not unlock custom uploads.
+  - **Trusted Local**: Custom CSV uploads require explicit `RETAILMIND_LOCAL_DEV_SECRET` (or `RETAILMIND_SERVER_AUTH_SECRET`) + loopback interface (`127.0.0.1`/`localhost`/`::1`). Note: Gemini AI analysis still sends queries and tool outputs to the external Gemini API.
 - **Encoding**: UTF-8 preferred. Automatic detection fallback to `latin-1` / `cp1252` if UTF-8 decoding encounters byte errors.
 - **Delimiter**: Auto-detected (comma `,`, semicolon `;`, or tab `\t`), defaulting to comma.
 - **Row Structure**: Uniform column count across all rows. Ragged rows are quarantined during validation.

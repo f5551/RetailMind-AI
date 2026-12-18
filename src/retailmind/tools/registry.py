@@ -4,6 +4,7 @@ from typing import Any, Callable, Dict, List, Optional
 from pydantic import ValidationError
 
 from src.retailmind.tools.implementations import (
+    analyze_data,
     compare_periods,
     detect_anomalies,
     generate_report,
@@ -14,6 +15,7 @@ from src.retailmind.tools.implementations import (
     validate_dataset,
 )
 from src.retailmind.tools.schemas import (
+    AnalyzeDataInput,
     ComparePeriodsInput,
     DetectAnomaliesInput,
     GenerateReportInput,
@@ -64,7 +66,13 @@ TOOL_REGISTRY: Dict[str, Dict[str, Any]] = {
     "segment_sales": {
         "function": segment_sales,
         "schema": SegmentSalesInput,
-        "description": "Segments sales volume and net revenue across dimensions like category or region.",
+        "description": "Segments sales volume and net revenue across any non-sensitive dataset dimension.",
+        "permission": "read_only",
+    },
+    "analyze_data": {
+        "function": analyze_data,
+        "schema": AnalyzeDataInput,
+        "description": "Runs safe dynamic filtering, multi-column grouping, aggregations (sum, mean, min, max, count, distinct_count), sorting, and period comparisons on any dataset column.",
         "permission": "read_only",
     },
     "generate_report": {
@@ -124,6 +132,26 @@ def dispatch_tool_call(
         if tool_name == "generate_report":
             return func(validated_input, is_approved=is_approved)
         return func(validated_input)
+    except ValueError as exc:
+        msg = str(exc)
+        low_msg = msg.lower()
+        is_invalid_arg = any(
+            kw in low_msg
+            for kw in (
+                "not present in dataset",
+                "not found in dataset",
+                "sensitive column",
+                "cannot aggregate",
+                "non-numeric",
+                "invalid_arguments",
+                "at most 3 columns",
+            )
+        )
+        return {
+            "status": "error",
+            "error_code": "INVALID_ARGUMENTS" if is_invalid_arg else "TOOL_EXECUTION_EXCEPTION",
+            "message": f"Exception raised during '{tool_name}' execution: {msg}",
+        }
     except Exception as exc:
         return {
             "status": "error",
@@ -169,8 +197,7 @@ def get_gemini_tool_declarations() -> List[Dict[str, Any]]:
                     "end_date": {"type": "STRING", "description": "Optional ISO end date filter (YYYY-MM-DD)."},
                     "group_by": {
                         "type": "STRING",
-                        "enum": ["category", "region", "product"],
-                        "description": "Optional grouping dimension.",
+                        "description": "Optional grouping dimension (any non-sensitive dataset column).",
                     },
                 },
                 "required": ["session_id"],
@@ -178,7 +205,7 @@ def get_gemini_tool_declarations() -> List[Dict[str, Any]]:
         },
         {
             "name": "rank_products",
-            "description": "Ranks top or bottom products by revenue, units sold, or profit with revenue share percentages.",
+            "description": "Ranks top or bottom products by revenue, units sold, or profit with revenue share percentages and optional date filtering.",
             "parameters": {
                 "type": "OBJECT",
                 "properties": {
@@ -190,6 +217,8 @@ def get_gemini_tool_declarations() -> List[Dict[str, Any]]:
                     },
                     "top_n": {"type": "INTEGER", "description": "Number of top products to return."},
                     "ascending": {"type": "BOOLEAN", "description": "True for lowest/bottom, False for highest/top."},
+                    "start_date": {"type": "STRING", "description": "Optional ISO start date filter (YYYY-MM-DD)."},
+                    "end_date": {"type": "STRING", "description": "Optional ISO end date filter (YYYY-MM-DD)."},
                 },
                 "required": ["session_id"],
             },
@@ -232,8 +261,7 @@ def get_gemini_tool_declarations() -> List[Dict[str, Any]]:
                     "session_id": {"type": "STRING", "description": "Active session identifier."},
                     "column": {
                         "type": "STRING",
-                        "enum": ["revenue", "quantity", "unit_price"],
-                        "description": "Column to inspect for outliers.",
+                        "description": "Numeric column or 'revenue' to inspect for outliers.",
                     },
                     "method": {
                         "type": "STRING",
@@ -247,23 +275,78 @@ def get_gemini_tool_declarations() -> List[Dict[str, Any]]:
         },
         {
             "name": "segment_sales",
-            "description": "Segments sales volume and net revenue across dimensions like category or region.",
+            "description": "Segments sales volume, net revenue, and gross profit (if unit cost available) across dimensions like category or region with optional date filtering.",
             "parameters": {
                 "type": "OBJECT",
                 "properties": {
                     "session_id": {"type": "STRING", "description": "Active session identifier."},
                     "dimension": {
                         "type": "STRING",
-                        "enum": ["category", "region"],
-                        "description": "Primary segment dimension.",
+                        "description": "Primary segment dimension (any non-sensitive dataset column).",
                     },
                     "secondary_dimension": {
                         "type": "STRING",
-                        "enum": ["category", "region"],
-                        "description": "Optional secondary dimension.",
+                        "description": "Optional secondary dimension (any non-sensitive dataset column).",
                     },
+                    "start_date": {"type": "STRING", "description": "Optional ISO start date filter (YYYY-MM-DD)."},
+                    "end_date": {"type": "STRING", "description": "Optional ISO end date filter (YYYY-MM-DD)."},
                 },
                 "required": ["session_id", "dimension"],
+            },
+        },
+        {
+            "name": "analyze_data",
+            "description": "Dynamic analytical query tool supporting multi-condition filters, multi-column grouping, aggregations (sum, mean, min, max, count, distinct_count), sorting, and period comparisons on extra columns.",
+            "parameters": {
+                "type": "OBJECT",
+                "properties": {
+                    "session_id": {"type": "STRING", "description": "Active session identifier."},
+                    "filters": {
+                        "type": "ARRAY",
+                        "description": "Optional AND filter conditions.",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "column": {"type": "STRING", "description": "Column name."},
+                                "op": {
+                                    "type": "STRING",
+                                    "enum": ["eq", "ne", "gt", "gte", "lt", "lte", "contains", "in"],
+                                    "description": "Comparison operator.",
+                                },
+                                "value": {"type": "STRING", "description": "Filter value."},
+                            },
+                            "required": ["column", "op", "value"],
+                        },
+                    },
+                    "group_by": {
+                        "type": "ARRAY",
+                        "description": "Optional 1-3 non-sensitive columns to group by.",
+                        "items": {"type": "STRING"},
+                    },
+                    "aggregations": {
+                        "type": "ARRAY",
+                        "description": "Aggregations to compute.",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "column": {"type": "STRING", "description": "Column name or '*'."},
+                                "func": {
+                                    "type": "STRING",
+                                    "enum": ["sum", "mean", "min", "max", "count", "distinct_count"],
+                                    "description": "Aggregation function.",
+                                },
+                                "alias": {"type": "STRING", "description": "Optional output alias."},
+                            },
+                            "required": ["column", "func"],
+                        },
+                    },
+                    "start_date": {"type": "STRING", "description": "Optional ISO start date filter (YYYY-MM-DD)."},
+                    "end_date": {"type": "STRING", "description": "Optional ISO end date filter (YYYY-MM-DD)."},
+                    "sort_by": {"type": "STRING", "description": "Optional field/alias to sort by."},
+                    "descending": {"type": "BOOLEAN", "description": "Sort descending (default True)."},
+                    "limit": {"type": "INTEGER", "description": "Max groups/rows to return (up to 100)."},
+                },
+                "required": ["session_id", "aggregations"],
             },
         },
         {
@@ -295,6 +378,9 @@ def get_gemini_tool_declarations() -> List[Dict[str, Any]]:
                         "type": "STRING",
                         "description": "One-time session confirmation authorization token.",
                     },
+                    "start_date": {"type": "STRING", "description": "Optional ISO start date filter (YYYY-MM-DD)."},
+                    "end_date": {"type": "STRING", "description": "Optional ISO end date filter (YYYY-MM-DD)."},
+                    "language": {"type": "STRING", "enum": ["en", "ar"], "description": "Report language ('en' or 'ar')."},
                 },
                 "required": ["session_id", "title", "sections"],
             },

@@ -146,45 +146,57 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
     # -------------------------------------------------------------------------
     # View 1: 📊 Overview Dashboard
     # -------------------------------------------------------------------------
+    "onboarding_eyebrow": {
+        "en": "Retail business intelligence",
+        "ar": "ذكاء الأعمال لمتاجر التجزئة",
+    },
     "onboarding_welcome_title": {
-        "en": "Welcome to RetailMind AI",
-        "ar": "مرحباً بك في منصة RetailMind AI",
+        "en": "Welcome to your store workspace",
+        "ar": "مرحبًا بك في مساحة عمل متجرك",
     },
     "onboarding_welcome_subtitle": {
-        "en": "Autonomous retail intelligence & sales analytics powered by Google Gemini and MCP. Ingest your retail dataset to unlock real-time financial KPIs, anomaly detection, and natural language business insights.",
-        "ar": "محرك ذكاء تجزئة مستقل وتحليلات مبيعات متقدمة مدعوم بنموذج Gemini وبروتوكول MCP. قم بتحميل بيانات مبيعاتك للحصول فورياً على مؤشرات أداء مالية دقيقة، وكشف الشذوذ، واستشارات ذكية باللغة الطبيعية.",
+        "en": "Turn your sales data into clear insights and better decisions",
+        "ar": "حوّل بيانات مبيعاتك إلى رؤى واضحة وقرارات أفضل",
     },
     "onboarding_step1_title": {
-        "en": "1. Ingest Sales Dataset",
-        "ar": "1. استيراد بيانات المبيعات",
+        "en": "Add your data",
+        "ar": "أضف البيانات",
     },
     "onboarding_step1_desc": {
-        "en": "Upload a retail CSV file (up to 10MB, max 50,000 rows) or immediately load our certified synthetic benchmark dataset.",
-        "ar": "ارفع ملف مبيعات بصيغة CSV (حتى 10MB وحد أقصى 50,000 صف) أو ابدأ فوراً بتحميل العينة المرجعية المعتمدة.",
+        "en": "Start immediately with the ready demo sample or upload your store CSV file.",
+        "ar": "ابدأ فورًا بالبيانات التجريبية الجاهزة أو ارفع ملف مبيعات متجرك (CSV).",
     },
     "onboarding_step2_title": {
-        "en": "2. Executive KPIs & Trends",
-        "ar": "2. مؤشرات أداء تنفيذية واتجاهات",
+        "en": "Understand performance",
+        "ar": "افهم الأداء",
     },
     "onboarding_step2_desc": {
-        "en": "Explore deterministic net revenue, volume, profit, margin, and category trends computed strictly from ground-truth data.",
-        "ar": "استعرض صافي المبيعات، والكميات، وهوامش الربح، ورسوم الفئات والمناطق المحسوبة رياضياً بدقة مطلقة.",
+        "en": "Track net sales, gross profit, profit margin, and orders with verified math.",
+        "ar": "تابع صافي المبيعات، إجمالي الربح، هامش الربح، والطلبات بدقة حسابية موثقة.",
     },
     "onboarding_step3_title": {
-        "en": "3. AI Sales Agent (Gemini + MCP)",
-        "ar": "3. استشر الوكيل الذكي (Gemini + MCP)",
+        "en": "Ask & decide",
+        "ar": "اسأل واتخذ القرار",
     },
     "onboarding_step3_desc": {
-        "en": "Ask complex multi-turn financial questions. Our reasoning agent uses 8 MCP tools under strict security policies.",
-        "ar": "اطرح استفسارات مالية معقدة ومتعددة الخطوات. يدير الوكيل 8 أدوات MCP تحت سياسات أمان وتدقيق حازمة.",
+        "en": "Ask in Arabic or English and export approved executive reports.",
+        "ar": "اسأل بالعربية أو الإنجليزية وأصدر تقارير تنفيذية بموافقتك.",
     },
     "btn_onboarding_load_sample": {
-        "en": "⚡ Load Benchmark Dataset (Recommended)",
-        "ar": "⚡ تحميل البيانات المرجعية المعتمدة (موصى به)",
+        "en": "Try sample data",
+        "ar": "تجربة البيانات التجريبية",
     },
     "btn_onboarding_goto_upload": {
-        "en": "📁 Go to Dataset Ingestion",
-        "ar": "📁 الانتقال لصفحة استيراد الملفات",
+        "en": "Upload store file",
+        "ar": "رفع ملف المتجر",
+    },
+    "onboarding_mode_hint_demo": {
+        "en": "Public Demo mode: Start with the demo sample immediately, or unlock Trusted Local mode in Data & Governance for custom CSV files.",
+        "ar": "وضع العرض العام: يمكنك البدء بتجربة البيانات التجريبية فوراً، أو تفعيل الوضع المحلي الموثوق لرفع ملفات متجرك.",
+    },
+    "onboarding_mode_hint_local": {
+        "en": "Trusted Local mode active: Upload your store CSV file directly or try the demo sample.",
+        "ar": "الوضع المحلي الموثوق مفعّل: يمكنك رفع ملف مبيعات متجرك مباشرة أو تجربة البيانات التجريبية.",
     },
     "catalog_pricing_notice": {
         "en": "All monetary calculations reflect catalog USD prices. Net revenue is computed strictly on validated non-quarantined rows.",
@@ -495,12 +507,16 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "ar": "📥 تحميل التقرير المعتمد ({filename})",
     },
     "chat_input_prompt": {
-        "en": "Ask about your sales, products, or customers...",
-        "ar": "اسأل عن مبيعاتك أو منتجاتك أو عملائك...",
+        "en": "What would you like to know about your store performance?",
+        "ar": "ماذا تريد أن تعرف عن أداء متجرك؟",
     },
     "spinner_agent_thinking": {
-        "en": "RetailMind AI is reasoning and invoking MCP tools...",
-        "ar": "الوكيل يستنتج الإجابة ويستدعي أدوات MCP الحقيقية...",
+        "en": "Analyzing your store data...",
+        "ar": "جارٍ تحليل بيانات متجرك...",
+    },
+    "step_status_done": {
+        "en": "Analysis complete",
+        "ar": "اكتمل التحليل",
     },
 
     # -------------------------------------------------------------------------
@@ -810,12 +826,12 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "ar": "الصلاحيات: محلل فقط",
     },
     "ref_governance_title": {
-        "en": "Data & Governance",
-        "ar": "البيانات والحوكمة",
+        "en": "Store Data",
+        "ar": "بيانات المتجر",
     },
     "ref_governance_subtitle": {
-        "en": "Sales Data Management, Quality & Governance",
-        "ar": "إدارة بيانات المبيعات وضمان جودتها وحوكمتها",
+        "en": "Add sales data and verify data quality",
+        "ar": "إضافة بيانات المبيعات والتحقق من جودتها",
     },
     "ref_analyst_title": {
         "en": "AI Sales Analyst",
@@ -830,8 +846,8 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "ar": "نظرة عامة على الأداء",
     },
     "ref_performance_subtitle": {
-        "en": "Real-time Sales & Profit Analytics",
-        "ar": "تحليلات المبيعات والأرباح لحظياً",
+        "en": "Store performance summary for the selected period",
+        "ar": "ملخص أداء المتجر خلال الفترة المختارة",
     },
     "ref_col_matching_title": {
         "en": "Column Matching",
@@ -918,24 +934,24 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "ar": "الحالة",
     },
     "auth_status_dev_active_banner": {
-        "en": "Local Testing Mode Authorized: Custom CSV uploads enabled (Max 10 MB, 50,000 rows)",
-        "ar": "وضع الاختبار المحلي مفوّض: يمكنك رفع ملفات CSV المخصصة (الحد الأقصى: 10 ميجابايت، 50,000 صف)",
+        "en": "Trusted Local Mode Authorized on 127.0.0.1: Custom CSV uploads enabled (Max 10 MB, 50,000 rows). Note: AI analysis still sends queries/tool outputs to the external Gemini API.",
+        "ar": "الوضع المحلي الموثوق (Trusted Local) مفعّل على 127.0.0.1: يُسمح برفع ملفات CSV مخصصة (حتى 10 ميجابايت، 50,000 صف). تنبيه: تحليل الذكاء الاصطناعي لا يزال يرسل الاستعلامات ومخرجات الأدوات إلى خدمة Gemini API الخارجية.",
     },
     "auth_notice_prod_mode_title": {
-        "en": "Production Cloud Environment Active",
-        "ar": "بيئة الإنتاج السحابية مفعلة",
+        "en": "Public Demo Mode (Synthetic Datasets Only)",
+        "ar": "وضع العرض العام (Public Demo — العينات الاصطناعية فقط)",
     },
     "auth_notice_prod_mode_desc": {
-        "en": "Secure CSV sales upload is active. Data is processed in private session isolation with 50,000 row limits and formula injection sanitization.",
-        "ar": "رفع ملفات مبيعات CSV مفعّل بأمان. تتم معالجة البيانات ضمن جلسة خاصة ومعزولة مع تطبيق حدود الأمان (50,000 سطر كحد أقصى وتعقيم صيغ CSV).",
+        "en": "Public Demo mode restricts uploads to approved bundled synthetic datasets.",
+        "ar": "يقتصر وضع العرض العام على العينات الاصطناعية المعتمدة فقط.",
     },
     "auth_notice_demo_mode_title": {
-        "en": "Approved Demo Mode (Restricted Custom Uploads)",
-        "ar": "وضع العرض التجريبي المعتمد (تقييد الملفات المخصصة)",
+        "en": "Public Demo Mode (Restricted Custom Uploads)",
+        "ar": "وضع العرض العام (Public Demo — تقييد الملفات المخصصة)",
     },
     "auth_notice_demo_mode_desc": {
-        "en": "To protect data confidentiality, public demo mode only permits approved bundled synthetic datasets. To upload custom business CSVs during local testing on 127.0.0.1, authorize via Developer Authorization below.",
-        "ar": "لحماية سرية البيانات، يقتصر وضع العرض التجريبي على مجموعات البيانات النموذجية المعتمدة (مثل synthetic_sales.csv). إذا كنت تجري اختباراً محلياً على 127.0.0.1، يرجى تفعيل تفويض المطور المحلي أدناه لتمكين رفع الملفات المخصصة.",
+        "en": "To protect data confidentiality, Public Demo mode permits only approved bundled synthetic datasets (e.g., synthetic_sales.csv). For custom CSVs in Trusted Local mode on 127.0.0.1, authorize with RETAILMIND_LOCAL_DEV_SECRET below (note: AI analysis still sends queries/tool outputs to Gemini API).",
+        "ar": "لحماية سرية البيانات، يقتصر وضع العرض العام (Public Demo) على العينات الاصطناعية المعتمدة فقط (مثل synthetic_sales.csv). لرفع ملفات مخصصة في الوضع المحلي الموثوق (Trusted Local) على 127.0.0.1، فعّل التفويض عبر RETAILMIND_LOCAL_DEV_SECRET أدناه (تنبيه: التحليل الذكي يظل يرسل الاستعلامات ومخرجات الأدوات إلى Gemini API).",
     },
     "auth_expander_dev_title": {
         "en": "Local Developer Authorization (Unlock Custom Uploads)",
@@ -946,8 +962,8 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "ar": "تعذر قبول الملف: وضع العرض التجريبي المعتمد",
     },
     "err_unauthenticated_demo_desc": {
-        "en": "Arbitrary custom CSV uploads are disabled in unauthenticated public demo mode to guarantee confidentiality. If testing locally on 127.0.0.1, please authorize developer testing using the Developer Authorization panel above.",
-        "ar": "تم رفض الملف المخصص لأن النظام يعمل في وضع العرض التجريبي غير المفوّض لحماية سرية البيانات. إذا كنت تختبر النظام محلياً على 127.0.0.1، يرجى إدخال رمز تفويض المطور المحلي في لوحة التفويض أعلاه قبل رفع الملف.",
+        "en": "Arbitrary custom CSV uploads are disabled in Public Demo mode (and for external or reverse-proxied connections) to protect confidentiality. Only approved synthetic sample datasets are allowed unless running directly on local loopback (127.0.0.1).",
+        "ar": "تم رفض الملف المخصص لأن النظام يعمل في وضع العرض العام (أو عبر اتصال خارجي/وكيل عكسي) لحماية سرية البيانات. في هذا الوضع يُسمح فقط ببيانات العرض التجريبية المعتمدة، بينما يتاح الرفع المباشر تلقائيًا عند التشغيل المحلي على 127.0.0.1.",
     },
     "err_local_public_binding_title": {
         "en": "Local Testing Rejected on Public Interface",
@@ -970,8 +986,364 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "ar": "استيراد بيانات المبيعات",
     },
     "ref_upload_box_sub": {
-        "en": "Drag and drop CSV or XLSX file here",
-        "ar": "اسحب وأفلت ملف CSV أو XLSX هنا",
+        "en": "Drag and drop a CSV file here (up to 10 MB, 50,000 rows)",
+        "ar": "اسحب وأفلت ملف CSV هنا (حتى 10 ميجابايت، 50,000 صف)",
+    },
+    "ds_badge_none": {
+        "en": "No Data Loaded",
+        "ar": "لا توجد بيانات محمّلة",
+    },
+    "ds_badge_demo": {
+        "en": "Demo Sample",
+        "ar": "بيانات تجريبية",
+    },
+    "ds_badge_store": {
+        "en": "Store File",
+        "ar": "ملف المتجر",
+    },
+    "data_add_file_title": {
+        "en": "Add sales file",
+        "ar": "إضافة ملف المبيعات",
+    },
+    "data_limits_line": {
+        "en": "CSV only · Max 10 MB · Up to 50,000 rows",
+        "ar": "CSV فقط · حد أقصى 10 MB · حتى 50,000 صف",
+    },
+    "data_btn_load_sample": {
+        "en": "Load sample",
+        "ar": "تحميل العينة",
+    },
+    "data_btn_download_sample": {
+        "en": "Download sample CSV",
+        "ar": "تنزيل عينة CSV",
+    },
+    "data_privacy_demo_note": {
+        "en": "Public Demo: Custom file uploads are enabled only in Trusted Local mode. Do not upload private data; in the live app, queries and tool outputs may be sent to an external AI service.",
+        "ar": "العرض العام: رفع ملفات المتجر متاح في الوضع المحلي الموثوق فقط. لا ترفع بيانات خاصة؛ في التطبيق الحقيقي قد تُرسل الاستعلامات ونتائج الأدوات إلى خدمة ذكاء اصطناعي خارجية.",
+    },
+    "data_privacy_local_note": {
+        "en": "Trusted Local mode active: Upload a CSV file below. If validation fails, your current active dataset remains untouched.",
+        "ar": "الوضع المحلي الموثوق مفعّل: ارفع ملف CSV أدناه. عند فشل التحقق من أي ملف جديد، يبقى ملفك النشط محفوظًا دون فقدان.",
+    },
+    "data_active_file_title": {
+        "en": "Active Sales File",
+        "ar": "ملف المبيعات النشط",
+    },
+    "data_dup_rows": {
+        "en": "Duplicate rows",
+        "ar": "الصفوف المكررة",
+    },
+    "data_dropped_rows": {
+        "en": "Excluded invalid rows",
+        "ar": "الصفوف المستبعدة",
+    },
+    "data_cost_col": {
+        "en": "Cost data",
+        "ar": "بيانات التكلفة",
+    },
+    "data_available": {
+        "en": "Available",
+        "ar": "متوفرة",
+    },
+    "data_unavailable": {
+        "en": "Unavailable",
+        "ar": "غير متوفرة",
+    },
+    "data_missing_cols_label": {
+        "en": "Required columns",
+        "ar": "الأعمدة الأساسية",
+    },
+    "data_all_req_present": {
+        "en": "Complete",
+        "ar": "مكتملة",
+    },
+    "data_currency_label": {
+        "en": "Confirmed currency",
+        "ar": "العملة المعتمدة",
+    },
+    "data_discovered_cols_title": {
+        "en": "Discovered Columns & Capabilities",
+        "ar": "الأعمدة المكتشفة والتحليلات المتاحة",
+    },
+    "data_available_analyses_label": {
+        "en": "Available analyses",
+        "ar": "التحليلات المتاحة",
+    },
+    "data_missing_optional_label": {
+        "en": "Missing optional fields",
+        "ar": "الحقول الاختيارية الناقصة",
+    },
+    "data_mapping_title": {
+        "en": "Column Mapping Confirmation Required",
+        "ar": "تأكيد مطابقة الأعمدة المطلوبة",
+    },
+    "data_mapping_desc": {
+        "en": "Some required columns have ambiguous or non-standard names. Map each field below (do not map line/invoice totals to unit price).",
+        "ar": "تحتوي بعض الأعمدة الأساسية على أسماء غير قياسية أو غامضة. طابق كل حقل أدناه (لا تخلط بين إجمالي السطر/الفاتورة وسعر الوحدة).",
+    },
+    "data_mapping_confirm_btn": {
+        "en": "Confirm Mapping & Load File",
+        "ar": "تأكيد المطابقة وتحميل الملف",
+    },
+    "data_preview_title": {
+        "en": "Data Preview",
+        "ar": "معاينة البيانات",
+    },
+    "data_rows_unit": {
+        "en": "{count} rows",
+        "ar": "{count} صفًا",
+    },
+    "reports_title": {
+        "en": "Reports",
+        "ar": "التقارير",
+    },
+    "reports_subtitle": {
+        "en": "Review sales report previews, approve generation, and download verified files",
+        "ar": "مراجعة تقارير المبيعات والموافقة على إصدارها وتنزيلها",
+    },
+    "reports_prepare_btn": {
+        "en": "Prepare Report Preview",
+        "ar": "معاينة تقرير المبيعات",
+    },
+    "reports_format_label": {
+        "en": "Report format",
+        "ar": "صيغة التقرير",
+    },
+    "reports_empty_state": {
+        "en": "No approved reports in this session yet. Prepare a preview below or request one from the AI Analyst.",
+        "ar": "لا توجد تقارير معتمدة في هذه الجلسة بعد. يمكنك معاينة تقرير جديد أدناه أو طلبه من المحلل الذكي.",
+    },
+    "reports_need_data": {
+        "en": "Load a dataset first from Overview or Store Data to prepare and approve reports.",
+        "ar": "حمّل بيانات المتجر أو العينة التجريبية أولًا من الرئيسية أو بيانات المتجر لإعداد التقارير.",
+    },
+    "reports_approved_title": {
+        "en": "Approved Reports (Current Session)",
+        "ar": "التقارير المعتمدة (الجلسة الحالية)",
+    },
+    "reports_ready_badge": {
+        "en": "Approved & Ready",
+        "ar": "معتمد وجاهز للتنزيل",
+    },
+    "reports_btn_approve": {
+        "en": "Approve & Generate",
+        "ar": "اعتماد وإصدار التقرير",
+    },
+    "reports_btn_reject": {
+        "en": "Cancel / Reject",
+        "ar": "إلغاء / رفض",
+    },
+    "reports_btn_download": {
+        "en": "Download Report",
+        "ar": "تنزيل التقرير",
+    },
+    "reports_default_title": {
+        "en": "Sales Performance Report",
+        "ar": "تقرير أداء المبيعات",
+    },
+    "history_title": {
+        "en": "Analysis History",
+        "ar": "سجل التحليلات",
+    },
+    "history_subtitle": {
+        "en": "Saved analyses for the active file in this session",
+        "ar": "التحليلات المحفوظة للملف النشط في الجلسة الحالية",
+    },
+    "history_search_placeholder": {
+        "en": "Search saved analyses...",
+        "ar": "ابحث في التحليلات المحفوظة...",
+    },
+    "history_empty_state": {
+        "en": "No saved analyses for this file in the current session yet. Ask the AI Analyst to start building your history.",
+        "ar": "لا توجد تحليلات محفوظة لهذا الملف في الجلسة الحالية بعد. اسأل المحلل الذكي لتظهر النتائج هنا.",
+    },
+    "history_no_matches": {
+        "en": "No analyses match your search.",
+        "ar": "لا توجد تحليلات مطابقة لعبارة البحث.",
+    },
+    "history_need_data": {
+        "en": "Load a dataset first from Overview or Store Data to view saved analyses for that file.",
+        "ar": "حمّل بيانات المتجر أو العينة التجريبية أولًا من الرئيسية أو بيانات المتجر لعرض تحليلات الملف.",
+    },
+    "history_btn_open_agent": {
+        "en": "Open AI Analyst",
+        "ar": "فتح المحلل",
+    },
+    "history_btn_details": {
+        "en": "View details",
+        "ar": "عرض التفاصيل",
+    },
+    "history_scope_note": {
+        "en": "Showing {count} saved analysis record(s) isolated to this session and active file.",
+        "ar": "يعرض {count} تحليلًا محفوظًا ومعزولًا لهذه الجلسة والملف النشط فقط.",
+    },
+    "settings_title": {
+        "en": "Settings",
+        "ar": "الإعدادات",
+    },
+    "settings_subtitle": {
+        "en": "Customize workspace preferences for this session",
+        "ar": "تخصيص تفضيلات مساحة العمل للجلسة الحالية",
+    },
+    "settings_general_title": {
+        "en": "General Preferences",
+        "ar": "التفضيلات العامة",
+    },
+    "settings_store_name": {
+        "en": "Store Name",
+        "ar": "اسم المتجر",
+    },
+    "settings_store_name_placeholder": {
+        "en": "e.g. Elite Electronics Store",
+        "ar": "مثال: متجر النخبة للإلكترونيات",
+    },
+    "settings_lang_label": {
+        "en": "Language",
+        "ar": "اللغة",
+    },
+    "settings_lang_desc": {
+        "en": "Switch interface language and RTL/LTR direction while keeping active page and data",
+        "ar": "تغيير لغة واتجاه الواجهة مع الحفاظ على الصفحة والفترة والبيانات",
+    },
+    "settings_theme_label": {
+        "en": "Appearance",
+        "ar": "المظهر",
+    },
+    "settings_theme_desc": {
+        "en": "Choose Light, Dark, or Auto (system) appearance for the current session",
+        "ar": "اختر المظهر الفاتح أو الداكن أو التلقائي للجلسة الحالية",
+    },
+    "settings_theme_light": {
+        "en": "Light",
+        "ar": "فاتح",
+    },
+    "settings_theme_dark": {
+        "en": "Dark",
+        "ar": "داكن",
+    },
+    "settings_theme_auto": {
+        "en": "Auto (System)",
+        "ar": "تلقائي (النظام)",
+    },
+    "settings_currency_label": {
+        "en": "Data Currency",
+        "ar": "عملة البيانات",
+    },
+    "settings_currency_desc": {
+        "en": "Displayed in the dataset's confirmed currency; values are never converted across currencies.",
+        "ar": "تُعرض القيم بالعملة المعتمدة في الملف دون أي تحويل أو تغيير للقيم.",
+    },
+    "settings_sec_store": {
+        "en": "Store",
+        "ar": "المتجر",
+    },
+    "settings_sec_lang_theme": {
+        "en": "Language & Appearance",
+        "ar": "اللغة والمظهر",
+    },
+    "settings_sec_data_curr": {
+        "en": "Data & Currency",
+        "ar": "البيانات والعملة",
+    },
+    "settings_sec_mem_priv": {
+        "en": "Memory & Privacy",
+        "ar": "الذاكرة والخصوصية",
+    },
+    "settings_active_file_lbl": {
+        "en": "Active dataset",
+        "ar": "الملف النشط",
+    },
+    "settings_mem_records_lbl": {
+        "en": "Saved session analyses",
+        "ar": "التحليلات المحفوظة في الجلسة",
+    },
+    "settings_not_loaded_val": {
+        "en": "No dataset loaded",
+        "ar": "لا يوجد ملف محمل",
+    },
+    "sidebar_logout_btn": {
+        "en": "Sign Out",
+        "ar": "تسجيل الخروج",
+    },
+    "sidebar_logout_confirm_msg": {
+        "en": "End current session and return to Welcome?",
+        "ar": "هل تريد إنهاء الجلسة الحالية والعودة للترحيب؟",
+    },
+    "sidebar_logout_confirm_yes": {
+        "en": "Confirm",
+        "ar": "تأكيد",
+    },
+    "sidebar_logout_confirm_no": {
+        "en": "Cancel",
+        "ar": "إلغاء",
+    },
+    "settings_session_note": {
+        "en": "Preferences apply to this active browser session only and never affect other sessions.",
+        "ar": "تُحفظ التفضيلات للجلسة الحالية فقط ولا تؤثر على جلسات المستخدمين الآخرين.",
+    },
+    "settings_privacy_title": {
+        "en": "Privacy & Security",
+        "ar": "الخصوصية والأمان",
+    },
+    "settings_privacy_desc_demo": {
+        "en": "Public Demo mode active: private CSV uploads are blocked, report generation always requires your explicit approval, and server secrets are never exposed.",
+        "ar": "وضع العرض العام مفعّل: رفع الملفات الخاصة مقيد، وإصدار التقارير يتطلب موافقتك الصريحة دائمًا، ولا تُكشف أسرار الخادم.",
+    },
+    "settings_privacy_desc_local": {
+        "en": "Trusted Local mode active: custom CSV files are validated with strict row/size limits, report generation requires your approval, and sessions remain isolated.",
+        "ar": "الوضع المحلي الموثوق مفعّل: تُفحص ملفات CSV بحدود صارمة، ويتطلب إصدار التقارير موافقتك، مع عزل كامل للجلسات.",
+    },
+    "settings_btn_data_policy": {
+        "en": "View Store Data & Policy",
+        "ar": "عرض سياسة البيانات",
+    },
+    "settings_about_title": {
+        "en": "About RetailMind AI",
+        "ar": "حول RetailMind AI",
+    },
+    "settings_about_desc": {
+        "en": "Verified retail sales analytics and grounded AI assistant with human-in-the-loop report approvals.",
+        "ar": "تحليلات مبيعات التجزئة ومساعد ذكي مدقق حسابيًا مع موافقة بشرية إلزامية على التقارير.",
+    },
+    "help_title": {
+        "en": "Help & Support",
+        "ar": "المساعدة والدعم",
+    },
+    "help_subtitle": {
+        "en": "Quick usage guide, CSV preparation, FAQs, and troubleshooting",
+        "ar": "دليل استخدام مختصر وتجهيز ملفات CSV والأسئلة والأخطاء الشائعة",
+    },
+    "help_search_placeholder": {
+        "en": "Search FAQs and troubleshooting...",
+        "ar": "ابحث في الأسئلة الشائعة وحلول الأخطاء...",
+    },
+    "help_no_matches": {
+        "en": "No help topics match your search.",
+        "ar": "لا توجد مواضيع مساعدة مطابقة لعبارة البحث.",
+    },
+    "help_guide_csv_title": {
+        "en": "Quick Start & CSV Preparation",
+        "ar": "البدء السريع وتجهيز ملفات CSV",
+    },
+    "help_guide_csv_body": {
+        "en": "Start with the ready demo sample or upload a CSV file (Trusted Local mode; max 10 MB, 50,000 rows). Required columns: date, product, quantity, unit_price. Optional: unit_cost, category, region, order_id.",
+        "ar": "ابدأ بالعينة التجريبية أو ارفع ملف CSV (في الوضع المحلي الموثوق؛ حد أقصى 10 MB و50,000 صف). الأعمدة المطلوبة: date وproduct وquantity وunit_price، والاختيارية: unit_cost وcategory وregion وorder_id.",
+    },
+    "help_guide_ops_title": {
+        "en": "Metrics, AI Analyst & Reports",
+        "ar": "فهم المؤشرات والمحلل الذكي والتقارير",
+    },
+    "help_guide_ops_body": {
+        "en": "Net Sales = sum(quantity * unit_price). Gross Profit & Margin appear only when unit_cost is supplied. AI Analyst inspects the full active file, and report exports always require your explicit approval.",
+        "ar": "صافي المبيعات = مجموع (الكمية × سعر الوحدة). يظهر إجمالي الربح والهامش فقط عند توفر عمود التكلفة unit_cost. يحلل المحلل كامل الملف النشط، ويتطلب إصدار أي تقرير موافقتك الصريحة.",
+    },
+    "help_faq_section": {
+        "en": "Frequently Asked Questions & Common Errors",
+        "ar": "الأسئلة الشائعة وحلول الأخطاء",
+    },
+    "btn_new_chat": {
+        "en": "New Chat",
+        "ar": "محادثة جديدة",
     },
     "ref_col_type_date": {
         "en": "date",
@@ -1167,19 +1539,59 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
     },
     "ref_orders_title": {
         "en": "Orders",
-        "ar": "الطلبات",
+        "ar": "عدد الطلبات",
     },
     "ref_revenue_title": {
-        "en": "Revenue",
-        "ar": "الإيرادات",
+        "en": "Net Sales",
+        "ar": "صافي المبيعات",
     },
     "ref_profit_title": {
-        "en": "Net Profit",
-        "ar": "صافي الربح",
+        "en": "Gross Profit",
+        "ar": "إجمالي الربح",
     },
     "ref_margin_title": {
-        "en": "Profit Margin",
-        "ar": "هامش الربح",
+        "en": "Gross Margin",
+        "ar": "هامش الربح الإجمالي",
+    },
+    "ref_period_label": {
+        "en": "Period",
+        "ar": "الفترة",
+    },
+    "ref_period_all": {
+        "en": "All data",
+        "ar": "كامل العينة",
+    },
+    "ref_sales_by_month": {
+        "en": "Sales by Month",
+        "ar": "المبيعات حسب الشهر",
+    },
+    "ref_top_products_rev": {
+        "en": "Top Products by Revenue",
+        "ar": "أعلى المنتجات إيرادًا",
+    },
+    "ref_extra_summary": {
+        "en": "Additional Summary",
+        "ar": "ملخص إضافي",
+    },
+    "ref_net_units": {
+        "en": "Net Units",
+        "ar": "صافي الوحدات",
+    },
+    "ref_aov_label": {
+        "en": "Average Order Value",
+        "ar": "متوسط قيمة الطلب",
+    },
+    "ref_data_insight": {
+        "en": "Data Insight",
+        "ar": "رؤية من البيانات",
+    },
+    "ref_top_product_insight": {
+        "en": "Top revenue-generating product in the selected period.",
+        "ar": "أعلى منتج إيرادًا في الفترة المختارة.",
+    },
+    "btn_ask_ai_analyst": {
+        "en": "Ask AI Analyst",
+        "ar": "اسأل المحلل الذكي",
     },
     "ref_units_sold_count": {
         "en": "{count} units sold",
@@ -1249,6 +1661,18 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "en": "📈 Revenue Analysis",
         "ar": "📈 تحليل المبيعات",
     },
+    "agent_scope_full_dataset": {
+        "en": "Analyzes the full active file ({span})",
+        "ar": "يحلل المحلل كامل بيانات الملف النشط ({span})",
+    },
+    "agent_approval_pill": {
+        "en": "Report exports require your approval",
+        "ar": "تصدير التقارير يتطلب موافقتك",
+    },
+    "agent_error_friendly": {
+        "en": "Could not complete the analysis right now. Please try rephrasing or check your connection.",
+        "ar": "تعذر إتمام التحليل حاليًا. يرجى إعادة صياغة السؤال أو المحاولة مرة أخرى.",
+    },
     "ref_pill_anomalies": {
         "en": "⚠️ Period Comparison",
         "ar": "⚠️ مقارنة الفترات",
@@ -1291,7 +1715,187 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
     },
     "agent_welcome_box_sub": {
         "en": "Ask any question about your sales trends, category performance, or request a verified executive report.",
-        "ar": "اطرح أي سؤال حول اتجاهات مبيعاتك، وأداء فئاتك، أو اطلب تقريراً تنفيذياً معتمداً وموثقاً بالأدوات الحقيقية.",
+        "ar": "اطرح أي سؤال حول اتجاهات مبيعاتك، وأداء فئاتك، أو اطلب تقريراً تنفيذياً معتمداً.",
+    },
+    "agent_welcome_no_data_title": {
+        "en": "Welcome to the AI Sales Analyst",
+        "ar": "مرحبًا بك في المحلل الذكي للمبيعات",
+    },
+    "agent_welcome_no_data_sub": {
+        "en": "Upload your store's CSV sales file or try the system immediately with sample data for accurate analytics.",
+        "ar": "ارفع ملف مبيعات متجرك بصيغة CSV أو جرّب النظام فورًا ببيانات نموذجية جاهزة للحصول على تحليلات دقيقة.",
+    },
+    "agent_btn_upload_csv": {
+        "en": "Upload CSV File",
+        "ar": "رفع ملف CSV",
+    },
+    "agent_btn_try_sample": {
+        "en": "Try with Sample Data",
+        "ar": "تجربة النظام ببيانات نموذجية",
+    },
+    "agent_sug_1_sub": {
+        "en": "Calculate total sales & net profit",
+        "ar": "احسب إجمالي المبيعات وصافي الربح",
+    },
+    "agent_sug_2_sub": {
+        "en": "Rank products by revenue & volume",
+        "ar": "رتّب المنتجات حسب الإيراد والكمية",
+    },
+    "agent_sug_3_sub": {
+        "en": "Spot unusual values in orders",
+        "ar": "رصد القيم غير المعتادة في الطلبات",
+    },
+    "agent_sug_4_sub": {
+        "en": "Export a full summary with approval",
+        "ar": "تصدير ملخص شامل بموافقتك",
+    },
+    "agent_chat_disabled_ph": {
+        "en": "Upload a CSV file or select Demo Sample above to start analyzing...",
+        "ar": "ارفع ملف CSV أو اختر البيانات التجريبية أعلاه لبدء التحليل...",
+    },
+    "agent_need_dataset_guard": {
+        "en": "Please upload a CSV file or select the Demo Sample first before sending a question.",
+        "ar": "يرجى رفع ملف CSV أو اختيار البيانات التجريبية أولًا قبل طرح الأسئلة.",
+    },
+    "verify_status_verified": {
+        "en": "Verified Results",
+        "ar": "نتائج موثقة",
+    },
+    "verify_status_verified_sub": {
+        "en": "All figures matched deterministic tool outputs",
+        "ar": "جميع الأرقام مطابقة لمخرجات أدوات التحليل المعتمدة",
+    },
+    "verify_status_partial": {
+        "en": "Partially Verified",
+        "ar": "تم التحقق من بعض النتائج",
+    },
+    "verify_status_partial_sub": {
+        "en": "Verified metrics shown; unavailable items noted",
+        "ar": "تم عرض الأرقام الموثقة مع توضيح البيانات غير المتوفرة",
+    },
+    "verify_status_blocked": {
+        "en": "Results Could Not Be Verified",
+        "ar": "تعذر التحقق من النتائج",
+    },
+    "verify_status_blocked_sub": {
+        "en": "Unverified or mismatched figures were blocked",
+        "ar": "تم حجب الأرقام غير المطابقة لمخرجات الأدوات",
+    },
+    "verify_status_failed": {
+        "en": "Analysis Could Not Be Completed",
+        "ar": "تعذر إكمال التحليل",
+    },
+    "verify_status_failed_sub": {
+        "en": "Tool or execution error prevented completion",
+        "ar": "حدث خطأ أثناء التنفيذ حال دون إكمال التحليل",
+    },
+    "data_temp_storage_notice": {
+        "en": "Temporary Session Storage: Uploaded files are kept only for this active browser session and are deleted when you remove the file or sign out.",
+        "ar": "تخزين مؤقت للجلسة: يُحفظ الملف المرفوع مؤقتًا طوال الجلسة الحالية فقط ويُحذف فور إزالة الملف أو تسجيل الخروج دون المساس بملفاتك الأصلية أو التقارير المحفوظة.",
+    },
+    "data_date_range_label": {
+        "en": "Date Span",
+        "ar": "نطاق التواريخ",
+    },
+    "data_cols_count_label": {
+        "en": "Columns",
+        "ar": "عدد الأعمدة",
+    },
+    "data_replace_confirm_title": {
+        "en": "Replace Active Dataset?",
+        "ar": "تأكيد استبدال الملف النشط",
+    },
+    "data_replace_confirm_desc": {
+        "en": "Replace '{current}' with '{new}'? Current chat and pending approvals will be cleared. If the new file fails validation, your current data stays safe.",
+        "ar": "هل تريد استبدال الملف النشط ({current}) بالملف الجديد ({new})؟ سيتم تصفير المحادثة والموافقات المعلّقة، وإذا فشل فحص الملف الجديد ستبقى بياناتك الحالية كما هي.",
+    },
+    "data_replace_confirm_btn": {
+        "en": "Confirm Replace",
+        "ar": "تأكيد الاستبدال",
+    },
+    "data_replace_cancel_btn": {
+        "en": "Cancel",
+        "ar": "إلغاء",
+    },
+    "data_remove_btn": {
+        "en": "Remove File",
+        "ar": "إزالة الملف",
+    },
+    "data_remove_confirm_msg": {
+        "en": "Remove the active temporary dataset? This clears the dashboard and disables the AI Analyst until a new file is loaded, while keeping your saved reports and original files.",
+        "ar": "هل تريد إزالة الملف النشط؟ سيؤدي ذلك إلى حذف النسخة المؤقتة وتصفير لوحة المعلومات وتعطيل المحلل الذكي، مع الحفاظ على ملفاتك الأصلية والتقارير السابقة.",
+    },
+    "data_remove_confirm_yes": {
+        "en": "Yes, Remove File",
+        "ar": "نعم، إزالة الملف",
+    },
+    "data_remove_confirm_no": {
+        "en": "Keep File",
+        "ar": "إبقاء الملف",
+    },
+    "data_remove_success_msg": {
+        "en": "Temporary dataset removed. You can upload a new file anytime.",
+        "ar": "تمت إزالة النسخة المؤقتة بنجاح. يمكنك رفع ملف جديد الآن.",
+    },
+    "data_search_placeholder": {
+        "en": "Search across all columns...",
+        "ar": "ابحث في جميع الأعمدة...",
+    },
+    "data_filter_col_label": {
+        "en": "Filter Column",
+        "ar": "تصفية حسب العمود",
+    },
+    "data_filter_val_label": {
+        "en": "Filter Value",
+        "ar": "القيمة",
+    },
+    "data_filter_all": {
+        "en": "All",
+        "ar": "الكل",
+    },
+    "data_page_size_label": {
+        "en": "Rows / Page",
+        "ar": "صفوف/صفحة",
+    },
+    "data_page_info": {
+        "en": "Page {page} of {total_pages} · {total_rows} matching rows",
+        "ar": "الصفحة {page} من {total_pages} · {total_rows} صف مطابق",
+    },
+    "data_prev_page": {
+        "en": "Previous",
+        "ar": "السابق",
+    },
+    "data_next_page": {
+        "en": "Next",
+        "ar": "التالي",
+    },
+    "data_no_matching_rows": {
+        "en": "No rows match the current search or filter.",
+        "ar": "لا توجد صفوف مطابقة للبحث أو التصفية الحالية.",
+    },
+    "data_quality_title": {
+        "en": "Data Quality & Rejected Rows",
+        "ar": "جودة البيانات والصفوف المرفوضة",
+    },
+    "data_quality_all_clean": {
+        "en": "All rows passed validation with zero rejected records.",
+        "ar": "جميع الصفوف اجتازت الفحص بنجاح دون أي صفوف مرفوضة.",
+    },
+    "data_quarantined_title": {
+        "en": "Rejected Rows ({count}) & Reasons",
+        "ar": "الصفوف المرفوضة ({count}) وأسباب رفضها",
+    },
+    "data_rejection_reason_col": {
+        "en": "rejection_reason",
+        "ar": "سبب_الرفض",
+    },
+    "data_btn_download_clean": {
+        "en": "Download Clean CSV",
+        "ar": "تنزيل البيانات النظيفة (CSV)",
+    },
+    "data_btn_download_rejected": {
+        "en": "Download Rejected Rows CSV",
+        "ar": "تنزيل الصفوف المرفوضة (CSV)",
     },
 }
 
@@ -1316,7 +1920,7 @@ def t(key: str, lang: str = "en", **kwargs: Any) -> str:
     return template
 
 
-def get_layout_css(lang: str) -> str:
+def get_layout_css(lang: str, theme: str = "light") -> str:
     """Returns scoped, accessible CSS for bilingual presentation (RTL for Arabic, LTR for English).
     
     Protects Streamlit's native Material Symbols ligature font from being overridden by custom webfonts,
@@ -1325,12 +1929,14 @@ def get_layout_css(lang: str) -> str:
     """
     common_css = """
         /* ══════════════════════════════════════════════════════════════════
-           MANDATORY LIGHT SAAS THEME SPECIFICATION (Targeting Ref Images 1, 2, 3)
-           Warm Ivory Canvas: #FCFBF9
-           White Surfaces:    #FFFFFF
-           Navy Typography:   #0F172A
-           Emerald Accent:    #059669
-           Borders/Dividers:  #E8E5DF
+           APPROVED RETAILMIND UI REFERENCE THEME SPECIFICATION
+           Canvas:            #F3F6F7
+           Card Surfaces:     #FFFFFF
+           Primary Text:      #142C25
+           Muted Text:        #52665F
+           Emerald Dark:      #064E3B
+           Emerald Primary:   #047857
+           Borders/Dividers:  #DCE6E1
            ══════════════════════════════════════════════════════════════════ */
         
         /* 1. Global App Canvas */
@@ -1339,21 +1945,27 @@ def get_layout_css(lang: str) -> str:
         .main, 
         section.main, 
         [data-testid="stHeader"] {
-            background-color: #fcfbf9 !important;
-            background: #fcfbf9 !important;
-            color: #0f172a !important;
+            background-color: #F3F6F7 !important;
+            background: #F3F6F7 !important;
+            color: #142C25 !important;
+        }
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"] {
+            overflow-x: hidden !important;
         }
 
         /* 2. Top Streamlit Header & Page Padding */
         [data-testid="stHeader"] {
             background-color: transparent !important;
             border-bottom: none !important;
-            pointer-events: auto !important;
+            pointer-events: none !important;
             z-index: 100 !important;
         }
         /* Hide technical deploy button and hamburger menu while preserving stExpandSidebarButton */
         [data-testid="stToolbarActions"],
-        [data-testid="stMainMenu"] {
+        [data-testid="stMainMenu"],
+        [data-testid="stAppDeployButton"],
+        .stAppDeployButton {
             display: none !important;
         }
         [data-testid="stToolbar"] {
@@ -1365,79 +1977,105 @@ def get_layout_css(lang: str) -> str:
             display: flex !important;
             visibility: visible !important;
         }
-        /* Always show collapse button with refined emerald styling */
+        /* Always show collapse button with mint styling on dark emerald sidebar */
         [data-testid="stSidebarCollapseButton"],
         [data-testid="stSidebarCollapseButton"] button {
             visibility: visible !important;
             opacity: 1 !important;
-            color: #64748b !important;
+            color: #e2f3ed !important;
         }
         [data-testid="stSidebarCollapseButton"] button:hover {
-            color: #059669 !important;
-            background-color: #f1f5f9 !important;
+            color: #ffffff !important;
+            background-color: rgba(255, 255, 255, 0.14) !important;
         }
         .block-container {
-            padding-top: 1.8rem !important;
+            padding-top: 1.6rem !important;
             padding-bottom: 2.5rem !important;
             max-width: 1440px !important;
         }
 
-        /* 3. Typography — Deep Navy */
+        /* 3. Typography — Deep Forest Ink */
         h1, h2, h3, h4, h5, h6 {
-            color: #0f172a !important;
+            color: #142C25 !important;
             font-weight: 700 !important;
             letter-spacing: -0.015em;
         }
         p, span, label, .stMarkdown, .stText {
-            color: #0f172a !important;
+            color: #142C25 !important;
         }
         .stCaption, [data-testid="stCaptionContainer"] {
-            color: #64748b !important;
+            color: #52665F !important;
         }
 
-        /* 4. Light Sidebar */
+        /* 4. Dark Emerald Sidebar (Reference Design) */
         section[data-testid="stSidebar"], 
         [data-testid="stSidebarContent"], 
         [data-testid="stSidebarNav"] {
-            background-color: #ffffff !important;
-            border-inline-end: 1px solid #e8e5df !important;
+            background: linear-gradient(165deg, #07513e, #03392e 80%) !important;
+            background-color: #064E3B !important;
+            border-inline-end: 1px solid rgba(255, 255, 255, 0.1) !important;
         }
         section[data-testid="stSidebar"] h1,
         section[data-testid="stSidebar"] h2,
         section[data-testid="stSidebar"] h3,
         section[data-testid="stSidebar"] h4 {
-            color: #0f172a !important;
+            color: #ffffff !important;
         }
         section[data-testid="stSidebar"] p,
         section[data-testid="stSidebar"] span,
-        section[data-testid="stSidebar"] label {
-            color: #334155 !important;
+        section[data-testid="stSidebar"] label,
+        section[data-testid="stSidebar"] .stCaption {
+            color: #e2f3ed !important;
+        }
+        section[data-testid="stSidebar"] .stButton > button {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
+        }
+        section[data-testid="stSidebar"] .stButton > button:hover {
+            background: rgba(255, 255, 255, 0.16) !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            color: #ffffff !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stExpander"] {
+            background: rgba(255, 255, 255, 0.07) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stExpander"] summary,
+        section[data-testid="stSidebar"] [data-testid="stExpander"] summary p {
+            color: #e2f3ed !important;
         }
 
         /* 5. Buttons Styling */
         .stButton > button {
-            border-radius: 10px !important;
-            border: 1px solid #e2e8f0 !important;
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            font-weight: 600 !important;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
+            border-radius: 12px !important;
+            border: 1px solid #C8D9CF !important;
+            background-color: #FFFFFF !important;
+            color: #064E3B !important;
+            font-weight: 700 !important;
+            padding: 10px 18px !important;
+            box-shadow: 0 2px 6px rgba(13, 35, 28, 0.04) !important;
             transition: all 0.15s ease !important;
         }
         .stButton > button:hover {
-            border-color: #059669 !important;
-            color: #059669 !important;
-            background-color: #f0fdf4 !important;
-            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.1) !important;
+            border-color: #047857 !important;
+            color: #064E3B !important;
+            background-color: #ECFDF5 !important;
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.12) !important;
         }
         .stButton > button[kind="primary"] {
-            background-color: #059669 !important;
-            color: #ffffff !important;
+            background-color: #047857 !important;
+            color: #FFFFFF !important;
             border-color: #047857 !important;
+            box-shadow: 0 10px 24px rgba(4, 120, 87, 0.2) !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background-color: #047857 !important;
-            color: #ffffff !important;
+            background-color: #064E3B !important;
+            border-color: #064E3B !important;
+            color: #FFFFFF !important;
+        }
+        .stButton > button[kind="primary"] p {
+            color: #FFFFFF !important;
         }
 
         /* 6. Inputs & File Uploader */
@@ -1528,24 +2166,98 @@ def get_layout_css(lang: str) -> str:
             }
         }
 
-        /* Standard SaaS KPI Card */
+        /* Standard SaaS KPI Card (Reference Overview Design) */
         .kpi-card {
-            background: #ffffff;
-            border: 1px solid #e8e5df;
-            border-radius: 14px;
-            padding: 16px 18px;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+            background: #FFFFFF;
+            border: 1px solid #DCE6E1;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 8px rgba(13, 35, 28, 0.04);
             transition: all 0.2s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 125px;
+            min-height: 122px;
             box-sizing: border-box;
         }
         .kpi-card:hover {
-            border-color: #059669;
-            box-shadow: 0 8px 18px -4px rgba(5, 150, 105, 0.12);
+            border-color: #047857;
+            box-shadow: 0 8px 18px -4px rgba(4, 120, 87, 0.12);
             transform: translateY(-2px);
+        }
+
+        /* Overview Reference Panel Cards & Progress Bars */
+        .ref-panel-card {
+            background: #FFFFFF;
+            border: 1px solid #DCE6E1;
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 4px 14px rgba(13, 35, 28, 0.04);
+            margin-bottom: 16px;
+            box-sizing: border-box;
+        }
+        .ref-panel-title {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: #142C25;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ref-bar-row {
+            margin-bottom: 13px;
+        }
+        .ref-bar-row:last-child {
+            margin-bottom: 0;
+        }
+        .ref-bar-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+        }
+        .ref-bar-label {
+            color: #142C25;
+            font-weight: 600;
+        }
+        .ref-bar-val {
+            color: #142C25;
+            font-weight: 700;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        .ref-bar-track {
+            width: 100%;
+            height: 9px;
+            border-radius: 999px;
+            background: #EAF2EE;
+            overflow: hidden;
+        }
+        .ref-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #047857, #10b981);
+        }
+        .ref-summary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #EDF3F0;
+            font-size: 0.92rem;
+        }
+        .ref-summary-row:last-child {
+            border-bottom: none;
+            padding-bottom: 2px;
+        }
+        .overview-meta-line {
+            color: #52665F;
+            font-size: 0.84rem;
+            font-weight: 500;
+            margin-top: 6px;
         }
 
         /* Hero KPI Card — Deep Emerald Gradient (Ref. Image 3) */
@@ -1704,45 +2416,108 @@ def get_layout_css(lang: str) -> str:
             gap: 6px;
         }
 
-        /* Onboarding Banner & Steps */
-        .onboarding-card {
-            background: #ffffff;
-            border: 1px solid #e8e5df;
-            border-radius: 16px;
-            padding: 26px 24px;
-            margin: 12px 0 24px 0;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        /* Welcome Hero & Benefit Cards (Reference Design) */
+        .welcome-hero-card {
+            background: #FFFFFF;
+            border: 1px solid #DCE6E1;
+            border-radius: 24px;
+            padding: 28px 30px;
+            margin: 6px 0 16px 0;
+            box-shadow: 0 16px 40px rgba(13, 35, 28, 0.07);
         }
-        .onboarding-grid {
+        .welcome-hero-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-            margin: 22px 0;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 24px;
+            align-items: center;
         }
-        @media (max-width: 900px) {
-            .onboarding-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
+        .welcome-eyebrow {
+            display: inline-block;
+            color: #047857;
+            background: #EAF6F1;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
-        .onboarding-step {
-            background: #fcfbf9;
-            border: 1px solid #e8e5df;
-            border-radius: 12px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
+        .welcome-title {
+            margin: 0 0 10px 0 !important;
+            font-size: clamp(1.65rem, 3vw, 2.25rem) !important;
+            font-weight: 800 !important;
+            line-height: 1.24 !important;
+            color: #142C25 !important;
         }
-        .onboarding-step-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: #ecfdf5;
-            color: #059669;
+        .welcome-subtitle {
+            margin: 0;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: #52665F;
+            max-width: 540px;
+        }
+        .welcome-art-wrap {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+        }
+        .welcome-art-img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            mix-blend-mode: multiply;
+            display: block;
+            margin-inline: auto;
+        }
+        .welcome-features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 14px 0 6px 0;
+        }
+        .welcome-feature-card {
+            background: #FFFFFF;
+            border: 1px solid #DCE6E1;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 14px rgba(13, 35, 28, 0.03);
+        }
+        .welcome-feature-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #EAF6F1;
+            color: #047857;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .welcome-mode-note {
+            margin-top: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: #EAF6F1;
+            border: 1px solid #C8D9CF;
+            color: #142C25;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        @media (max-width: 820px) {
+            .welcome-hero-card {
+                padding: 20px 18px;
+                border-radius: 18px;
+            }
+            .welcome-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .welcome-art-img {
+                max-width: 280px;
+            }
+            .welcome-features-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
         }
 
         /* Context Banner */
@@ -1760,23 +2535,217 @@ def get_layout_css(lang: str) -> str:
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
         }
 
-        /* Chat bubbles */
-        .stChatMessage {
-            background-color: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 14px !important;
+        /* Sidebar Flex Layout: compact nav at top and pin Logout cleanly inside 768p viewport */
+        section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.25rem !important;
+            min-height: 2.2rem !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+            display: flex !important;
+            flex-direction: column !important;
+            min-height: calc(100vh - 4.5rem) !important;
+            padding-top: 0.25rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] > div {
+            display: flex !important;
+            flex-direction: column !important;
+            flex: 1 1 auto !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+            padding-top: 7px !important;
+            padding-bottom: 7px !important;
+            margin-bottom: 2px !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.rm-sidebar-spacer) {
+            flex: 1 1 auto !important;
+            min-height: 8px !important;
+        }
+        .rm-sidebar-spacer {
+            display: block;
+            height: 1px;
+        }
+
+        /* Chat bubbles & Emerald Branded Avatars */
+        [data-testid="stChatMessageAvatarUser"],
+        [data-testid="stChatMessageAvatarAssistant"],
+        [data-testid="stChatMessageAvatarCustom"],
+        [data-testid="chatAvatarIcon-user"],
+        [data-testid="chatAvatarIcon-assistant"] {
+            background-color: transparent !important;
+            border-radius: 12px !important;
+        }
+        [data-testid="stChatMessage"] {
+            background-color: #FFFFFF !important;
+            border: 1px solid #E2E8E4 !important;
+            border-radius: 16px !important;
             padding: 16px 20px !important;
-            margin-bottom: 16px !important;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+            margin-bottom: 14px !important;
+            box-shadow: 0 2px 10px rgba(13, 35, 28, 0.035) !important;
+            line-height: 1.68 !important;
+            font-size: 0.95rem !important;
         }
-        [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
-            background-color: #fefce8 !important;
-            border-color: #fef08a !important;
+        [data-testid="stChatMessage"] p,
+        [data-testid="stChatMessage"] li {
+            line-height: 1.68 !important;
+            font-size: 0.95rem !important;
         }
-        [data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
-            background-color: #ffffff !important;
-            border-color: #e2e8f0 !important;
-            border-inline-start: 4px solid #059669 !important;
+        [data-testid="stChatMessage"]:has(.rm-role-user) {
+            background-color: #F4FBF7 !important;
+            border-color: #B7DEC9 !important;
+            max-width: 80% !important;
+            margin-inline-start: auto !important;
+        }
+        [data-testid="stChatMessage"]:has(.rm-role-assistant) {
+            background-color: #FFFFFF !important;
+            border-color: #DCE6E1 !important;
+            border-inline-start: 4px solid #047857 !important;
+        }
+        .rm-role-user, .rm-role-assistant, .rm-agent-view-anchor {
+            display: none !important;
+        }
+        [data-testid="stChatMessage"] table {
+            width: 100% !important;
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+            margin: 12px 0 !important;
+            font-size: 0.88rem !important;
+            border: 1px solid #DCE6E1 !important;
+            border-radius: 10px !important;
+            overflow: hidden !important;
+        }
+        [data-testid="stChatMessage"] th,
+        [data-testid="stChatMessage"] td {
+            padding: 9px 12px !important;
+            border-bottom: 1px solid #ECF2EE !important;
+            text-align: start !important;
+        }
+        [data-testid="stChatMessage"] th {
+            background-color: #EAF6F1 !important;
+            color: #064E3B !important;
+            font-weight: 700 !important;
+            border-bottom: 1px solid #C8D9CF !important;
+        }
+        [data-testid="stChatMessage"] tr:last-child td {
+            border-bottom: none !important;
+        }
+
+        /* Agent View: True Centered Welcome Hero & Compact Suggestion Cards */
+        .agent-welcome-hero {
+            width: 100%;
+            max-width: 640px;
+            margin: 0.25rem auto 0.85rem auto;
+            text-align: center !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem 1rem 0.25rem 1rem;
+        }
+        .agent-welcome-logo-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 1px solid #C8D9CF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 18px rgba(4, 120, 87, 0.08);
+            padding: 7px;
+        }
+        .rm-sug-marker {
+            display: none !important;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-marker) + [data-testid="stElementContainer"] .stButton > button {
+            text-align: start !important;
+            justify-content: flex-start !important;
+            padding: 9px 12px !important;
+            border-radius: 12px !important;
+            border: 1px solid #DCE6E1 !important;
+            background: #FFFFFF !important;
+            font-weight: 500 !important;
+            line-height: 1.38 !important;
+            min-height: 54px !important;
+            box-shadow: 0 2px 6px rgba(13, 35, 28, 0.03) !important;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-marker) + [data-testid="stElementContainer"] .stButton > button:hover {
+            border-color: #047857 !important;
+            background: #F4FBF7 !important;
+            box-shadow: 0 6px 14px rgba(4, 120, 87, 0.08) !important;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-marker) + [data-testid="stElementContainer"] .stButton > button > div {
+            flex: 1 1 auto !important;
+            text-align: start !important;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-marker) + [data-testid="stElementContainer"] .stButton > button p {
+            text-align: start !important;
+            font-size: 0.84rem !important;
+            color: #52665F !important;
+            margin: 0 !important;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-marker) + [data-testid="stElementContainer"] .stButton > button p strong {
+            color: #142C25 !important;
+            font-size: 0.88rem !important;
+            font-weight: 700 !important;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-marker) + [data-testid="stElementContainer"] .stButton > button::before {
+            content: "";
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: #EAF6F1;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 17px 17px;
+            flex-shrink: 0;
+            margin-inline-end: 10px;
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-rev) + [data-testid="stElementContainer"] .stButton > button::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 7 13.5 15.5 8.5 10.5 2 17'/%3E%3Cpolyline points='16 7 22 7 22 13'/%3E%3C/svg%3E");
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-prod) + [data-testid="stElementContainer"] .stButton > button::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'/%3E%3Cpath d='M12 22V12'/%3E%3C/svg%3E");
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-anom) + [data-testid="stElementContainer"] .stButton > button::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cline x1='12' x2='12' y1='9' y2='13'/%3E%3Cline x1='12' x2='12.01' y1='17' y2='17'/%3E%3C/svg%3E");
+        }
+        [data-testid="stElementContainer"]:has(.rm-sug-rep) + [data-testid="stElementContainer"] .stButton > button::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M8 13h2'/%3E%3Cpath d='M14 13h2'/%3E%3Cpath d='M8 17h2'/%3E%3Cpath d='M14 17h2'/%3E%3C/svg%3E");
+        }
+
+        /* Fixed Chat Input without obscuring content */
+        .main .block-container:has(.rm-agent-view-anchor) {
+            padding-bottom: 120px !important;
+        }
+        [data-testid="stBottom"] {
+            background: linear-gradient(180deg, rgba(252,251,249,0) 0%, #FCFBF9 24%) !important;
+            padding-top: 10px !important;
+        }
+        [data-testid="stBottom"] > div {
+            background: transparent !important;
+        }
+
+        @media (max-width: 640px) {
+            [data-testid="stChatMessage"]:has(.rm-role-user) {
+                max-width: 94% !important;
+            }
+        }
+        .agent-context-strip {
+            background: #FFFFFF;
+            border: 1px solid #DCE6E1;
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.83rem;
+            color: #52665F;
         }
 
         /* Stepper Pipeline & Cards */
@@ -1913,9 +2882,10 @@ def get_layout_css(lang: str) -> str:
             color: #0f172a !important;
         }
 
-        /* Sidebar Styling — Modern Reference-Driven Navigation */
+        /* Sidebar Styling — Dark Emerald Reference Navigation */
         section[data-testid="stSidebar"] {
-            background-color: #ffffff !important;
+            background: linear-gradient(165deg, #07513e, #03392e 80%) !important;
+            background-color: #064E3B !important;
         }
         /* Completely hide native circular radio indicator in sidebar navigation */
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"] > div > div:first-child,
@@ -1934,7 +2904,7 @@ def get_layout_css(lang: str) -> str:
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"],
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
             width: 100% !important;
-            padding: 10px 14px !important;
+            padding: 10px 13px !important;
             border-radius: 12px !important;
             margin-bottom: 5px !important;
             font-size: 0.90rem !important;
@@ -1943,29 +2913,37 @@ def get_layout_css(lang: str) -> str:
             transition: all 0.15s ease !important;
             cursor: pointer !important;
             background: transparent !important;
-            color: #475569 !important;
+            color: #e2f3ed !important;
             display: flex !important;
             align-items: center !important;
         }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"] p,
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label p {
+            color: #e2f3ed !important;
+        }
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"]:hover,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
-            background: #f8fafc !important;
-            border-color: #e2e8f0 !important;
-            color: #0f172a !important;
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+            color: #ffffff !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"]:hover p,
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover p {
+            color: #ffffff !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"][data-selected="true"],
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"]:has(input:checked),
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
-            background: #ecfdf5 !important;
-            border: 1px solid #a7f3d0 !important;
-            color: #065f46 !important;
+            background: #07935e !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
-            box-shadow: 0 1px 4px rgba(5, 150, 105, 0.08) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"][data-selected="true"] p,
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"]:has(input:checked) p,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
-            color: #065f46 !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"] > div {
@@ -1981,7 +2959,7 @@ def get_layout_css(lang: str) -> str:
             line-height: 1.4 !important;
         }
 
-        /* Unified Lucide SVG Navigation Icons via CSS pseudo-elements */
+        /* Unified Lucide SVG Navigation Icons via CSS pseudo-elements (Light Mint/White on Dark Emerald) */
         section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRadioOption"]::before {
             content: "";
             display: inline-block;
@@ -1997,52 +2975,79 @@ def get_layout_css(lang: str) -> str:
 
         /* 1. Overview Dashboard (Home Icon) */
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(1) label::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(1) label:has(input:checked)::before,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(1) label[data-selected="true"]::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
         }
 
         /* 2. AI Sales Agent (Sparkles Icon) */
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(2) label::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z'/%3E%3Cpath d='M5 3v4'/%3E%3Cpath d='M19 17v4'/%3E%3Cpath d='M3 5h4'/%3E%3Cpath d='M17 19h4'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z'/%3E%3Cpath d='M5 3v4'/%3E%3Cpath d='M19 17v4'/%3E%3Cpath d='M3 5h4'/%3E%3Cpath d='M17 19h4'/%3E%3C/svg%3E");
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(2) label:has(input:checked)::before,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(2) label[data-selected="true"]::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z'/%3E%3Cpath d='M5 3v4'/%3E%3Cpath d='M19 17v4'/%3E%3Cpath d='M3 5h4'/%3E%3Cpath d='M17 19h4'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z'/%3E%3Cpath d='M5 3v4'/%3E%3Cpath d='M19 17v4'/%3E%3Cpath d='M3 5h4'/%3E%3Cpath d='M17 19h4'/%3E%3C/svg%3E");
         }
 
         /* 3. Dataset Ingestion & Validation (Database Icon) */
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(3) label::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E");
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(3) label:has(input:checked)::before,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(3) label[data-selected="true"]::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E");
         }
 
-        /* 4. Memory Explorer (Brain Icon) with Section Divider */
-        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(4) {
-            margin-top: 14px !important;
-            padding-top: 12px !important;
-            border-top: 1px dashed #e2e8f0 !important;
-        }
+        /* 4. Reports (File Text Icon) */
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(4) label::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z'/%3E%3Cpath d='M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z'/%3E%3Cpath d='M12 5v13'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(4) label:has(input:checked)::before,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(4) label[data-selected="true"]::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z'/%3E%3Cpath d='M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z'/%3E%3Cpath d='M12 5v13'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
         }
 
-        /* 5. Security & Audit Trail (Shield Check Icon) */
+        /* 5. Memory / Analysis History (Brain Icon) */
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(5) label::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z'/%3E%3Cpath d='M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z'/%3E%3Cpath d='M12 5v13'/%3E%3C/svg%3E");
         }
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(5) label:has(input:checked)::before,
         section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(5) label[data-selected="true"]::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z'/%3E%3Cpath d='M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z'/%3E%3Cpath d='M12 5v13'/%3E%3C/svg%3E");
+        }
+
+        /* 6. Settings (Sliders/Gear Icon) with Section Divider */
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(6) {
+            margin-top: 12px !important;
+            padding-top: 10px !important;
+            border-top: 1px dashed rgba(255, 255, 255, 0.18) !important;
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(6) label::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(6) label:has(input:checked)::before,
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(6) label[data-selected="true"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+        }
+
+        /* 7. Help & Support (Circle Help Icon) */
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(7) label::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(7) label:has(input:checked)::before,
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(7) label[data-selected="true"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+        }
+
+        /* 8. Security & Audit Trail (Shield Check Icon) */
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(8) label::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbd9cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+        }
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(8) label:has(input:checked)::before,
+        section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > *:nth-child(8) label[data-selected="true"]::before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
         }
 
         /* KPI Values — sized to fit full currency strings cleanly without truncation */
@@ -2129,8 +3134,7 @@ def get_layout_css(lang: str) -> str:
     """
 
     if lang == "ar":
-        return (
-            "<style>\n"
+        lang_css = (
             "@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');\n"
             + common_css
             + """
@@ -2149,14 +3153,21 @@ def get_layout_css(lang: str) -> str:
             }
         }
         section[data-testid="stSidebar"]:not([data-collapsed="true"]):not([aria-expanded="false"]) {
-            border-left: 1px solid #ebe8e2 !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
             border-right: none !important;
-            width: 260px !important;
-            min-width: 260px !important;
-            max-width: 260px !important;
-            background: #ffffff !important;
+            width: 250px !important;
+            min-width: 250px !important;
+            max-width: 250px !important;
+            background: linear-gradient(165deg, #07513e, #03392e 80%) !important;
             display: block !important;
             visibility: visible !important;
+        }
+        @media (min-width: 768px) and (max-width: 1050px) {
+            section[data-testid="stSidebar"]:not([data-collapsed="true"]):not([aria-expanded="false"]) {
+                width: 220px !important;
+                min-width: 220px !important;
+                max-width: 220px !important;
+            }
         }
 
         /* Collapsed Sidebar: Completely remove from layout and pointer-tree to prevent interception */
@@ -2224,12 +3235,10 @@ def get_layout_css(lang: str) -> str:
             direction: rtl;
             text-align: right;
         }
-        </style>
         """
         )
     else:
-        return (
-            "<style>\n"
+        lang_css = (
             "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');\n"
             + common_css
             + """
@@ -2248,14 +3257,21 @@ def get_layout_css(lang: str) -> str:
             }
         }
         section[data-testid="stSidebar"]:not([data-collapsed="true"]):not([aria-expanded="false"]) {
-            border-right: 1px solid #ebe8e2 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
             border-left: none !important;
-            width: 260px !important;
-            min-width: 260px !important;
-            max-width: 260px !important;
-            background: #ffffff !important;
+            width: 250px !important;
+            min-width: 250px !important;
+            max-width: 250px !important;
+            background: linear-gradient(165deg, #07513e, #03392e 80%) !important;
             display: block !important;
             visibility: visible !important;
+        }
+        @media (min-width: 768px) and (max-width: 1050px) {
+            section[data-testid="stSidebar"]:not([data-collapsed="true"]):not([aria-expanded="false"]) {
+                width: 220px !important;
+                min-width: 220px !important;
+                max-width: 220px !important;
+            }
         }
 
         /* Collapsed Sidebar: Completely remove from layout and pointer-tree */
@@ -2300,6 +3316,181 @@ def get_layout_css(lang: str) -> str:
             direction: ltr;
             text-align: left;
         }
-        </style>
         """
         )
+
+    dark_rules = """
+        .stApp, [data-testid="stAppViewContainer"], .main, section.main {
+            background-color: #0B1915 !important;
+            background: #0B1915 !important;
+            color: #E6F4EF !important;
+        }
+        h1, h2, h3, h4, h5, h6, p, span, label, .stMarkdown, .stText,
+        .welcome-title, .ref-panel-title, .ref-bar-label, .ref-bar-val,
+        .kpi-value, .metric-value, .analytics-card-title,
+        .ref-panel-card div, [data-testid="stSelectbox"] div, [data-testid="stSelectbox"] span,
+        [data-baseweb="select"] div, [data-baseweb="select"] span {
+            color: #E6F4EF !important;
+        }
+        [style*="#FEF3C7"], [style*="#FEF3C7"] span, [style*="#FEF9C3"], [style*="#FEF9C3"] span, [style*="#92400E"] {
+            color: #92400E !important;
+            -webkit-text-fill-color: #92400E !important;
+        }
+        [style*="#EAF6F1"], [style*="#EAF6F1"] span {
+            color: #064E3B !important;
+            -webkit-text-fill-color: #064E3B !important;
+        }
+        .ref-date-pill, .ref-live-pill, .overview-badge-pill, .ds-badge, .header-date-pill {
+            background-color: #17332A !important;
+            background: #17332A !important;
+            border-color: #285245 !important;
+            color: #E6F4EF !important;
+            -webkit-text-fill-color: #E6F4EF !important;
+        }
+        .ref-date-pill *, .ref-live-pill *, .overview-badge-pill *, .header-date-pill * {
+            color: #E6F4EF !important;
+            -webkit-text-fill-color: #E6F4EF !important;
+        }
+        .rm-header-badge, .rm-header-badge span {
+            background-color: #17332A !important;
+            background: #17332A !important;
+            border-color: #285245 !important;
+            color: #FDE68A !important;
+            -webkit-text-fill-color: #FDE68A !important;
+        }
+        .stCaption, [data-testid="stCaptionContainer"], .welcome-subtitle,
+        .overview-meta-line, .kpi-title, .kpi-delta-neutral {
+            color: #9BB7AD !important;
+        }
+        .welcome-hero-card, .welcome-feature-card, .kpi-card, .ref-panel-card,
+        .top-products-card, .agent-context-strip, [data-testid="stChatMessage"],
+        [data-testid="stExpander"], [data-testid="stFileUploader"] {
+            background-color: #11251F !important;
+            background: #11251F !important;
+            border-color: #1F3B32 !important;
+            color: #E6F4EF !important;
+        }
+        [data-testid="stChatMessage"]:has(.rm-role-user) {
+            background-color: #16382E !important;
+            background: #16382E !important;
+            border-color: #285245 !important;
+        }
+        [data-testid="stChatMessage"]:has(.rm-role-assistant) {
+            background-color: #11251F !important;
+            background: #11251F !important;
+            border-color: #1F3B32 !important;
+            border-inline-start: 4px solid #10B981 !important;
+        }
+        [data-testid="stChatMessage"] th {
+            background-color: #17332A !important;
+            color: #E6F4EF !important;
+        }
+        [data-testid="stChatMessage"] td {
+            border-bottom-color: #1F3B32 !important;
+        }
+        .agent-sug-card {
+            background: #11251F !important;
+            border-color: #1F3B32 !important;
+        }
+        .agent-sug-icon {
+            background: #17332A !important;
+            color: #34D399 !important;
+        }
+        .agent-welcome-logo-box {
+            background: #11251F !important;
+            border-color: #285245 !important;
+        }
+        .rm-dropzone-inner {
+            background: #152D26 !important;
+            border-color: #285245 !important;
+        }
+        .rm-temp-notice {
+            background: #152D26 !important;
+            border-color: #285245 !important;
+            color: #CBE4DA !important;
+        }
+        .rm-temp-notice span {
+            color: #CBE4DA !important;
+        }
+        [data-testid="stDownloadButton"] > button {
+            background-color: #17332A !important;
+            border-color: #285245 !important;
+            color: #E6F4EF !important;
+        }
+        [data-testid="stDownloadButton"] > button:hover {
+            background-color: #1F4438 !important;
+            border-color: #34D399 !important;
+        }
+        [data-testid="stBottom"] {
+            background: linear-gradient(180deg, rgba(11,22,19,0) 0%, #0B1613 24%) !important;
+        }
+        .welcome-art-img {
+            mix-blend-mode: normal !important;
+            border-radius: 16px !important;
+        }
+        .ref-summary-row {
+            border-bottom-color: #1F3B32 !important;
+        }
+        .ref-table th {
+            background: #17332A !important;
+            color: #9BB7AD !important;
+            border-bottom-color: #1F3B32 !important;
+        }
+        .ref-table td {
+            color: #E6F4EF !important;
+            border-bottom-color: #1F3B32 !important;
+        }
+        .ref-bar-track {
+            background: #17332A !important;
+        }
+        .stTextInput > div > div > input,
+        [data-testid="stSelectbox"] > div > div,
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+        [data-baseweb="select"] > div,
+        [data-baseweb="select"] input,
+        [data-baseweb="select"] span,
+        [data-baseweb="popover"] [role="listbox"],
+        [data-testid="stChatInput"] {
+            background-color: #17332A !important;
+            color: #E6F4EF !important;
+            -webkit-text-fill-color: #E6F4EF !important;
+            border-color: #285245 !important;
+        }
+        [data-baseweb="popover"] [role="option"] {
+            background-color: #11251F !important;
+            color: #E6F4EF !important;
+        }
+        [data-baseweb="popover"] [role="option"]:hover {
+            background-color: #1E4438 !important;
+        }
+        .stButton > button:not([kind="primary"]) {
+            background-color: #17332A !important;
+            color: #E6F4EF !important;
+            border-color: #285245 !important;
+        }
+        .stButton > button:not([kind="primary"]) p {
+            color: #E6F4EF !important;
+        }
+        [data-testid="stSegmentedControl"],
+        div:has(> button[data-variant="segmented_control"]) {
+            background: #17332A !important;
+            border-color: #285245 !important;
+        }
+        button[data-variant="segmented_control"][aria-checked="true"],
+        [data-testid="stSegmentedControl"] button[aria-selected="true"] {
+            background: #047857 !important;
+            color: #FFFFFF !important;
+        }
+        button[data-variant="segmented_control"][aria-checked="true"] p,
+        [data-testid="stSegmentedControl"] button[aria-selected="true"] p {
+            color: #FFFFFF !important;
+        }
+    """
+
+    theme_css = ""
+    if theme == "dark":
+        theme_css = dark_rules
+    elif theme == "auto":
+        theme_css = f"@media (prefers-color-scheme: dark) {{\n{dark_rules}\n}}"
+
+    return "<style>\n" + lang_css + theme_css + "\n</style>\n"

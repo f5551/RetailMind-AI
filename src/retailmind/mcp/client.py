@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional
 from google.genai import types as genai_types
 from mcp.client.session import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
+from src.retailmind.config import settings
 
 logger = logging.getLogger("retailmind.mcp.client")
 
@@ -29,6 +30,7 @@ EXPECTED_TOOLS = {
     "compare_periods",
     "detect_anomalies",
     "segment_sales",
+    "analyze_data",
     "generate_report",
 }
 
@@ -47,10 +49,18 @@ class RetailMindMCPClient:
         server_args: Optional[List[str]] = None,
         server_env: Optional[Dict[str, str]] = None,
         caller_user_id: str = "default_user",
+        connect_timeout_seconds: Optional[float] = None,
+        call_timeout_seconds: Optional[float] = None,
     ):
         self.server_command = server_command or sys.executable
         self.server_args = server_args or ["-m", "src.retailmind.mcp.server"]
         self.caller_user_id = caller_user_id
+        self.connect_timeout_seconds = (
+            connect_timeout_seconds if connect_timeout_seconds is not None else settings.mcp_connect_timeout_seconds
+        )
+        self.call_timeout_seconds = (
+            call_timeout_seconds if call_timeout_seconds is not None else settings.mcp_call_timeout_seconds
+        )
         env = dict(server_env or os.environ)
         if "RETAILMIND_CALLER_USER_ID" not in env:
             env["RETAILMIND_CALLER_USER_ID"] = caller_user_id
@@ -70,47 +80,54 @@ class RetailMindMCPClient:
         if self._is_connected:
             return
 
-        self._exit_stack = AsyncExitStack()
-        try:
-            params = StdioServerParameters(
-                command=self.server_command,
-                args=self.server_args,
-                env=self.server_env,
-            )
+        last_exc: Optional[Exception] = None
+        for attempt in range(2):
+            self._exit_stack = AsyncExitStack()
+            try:
+                params = StdioServerParameters(
+                    command=self.server_command,
+                    args=self.server_args,
+                    env=self.server_env,
+                )
 
-            # Enter stdio transport
-            read_stream, write_stream = await self._exit_stack.enter_async_context(stdio_client(params))
+                # Enter stdio transport in the current task so anyio cancel scopes stay task-aligned
+                read_stream, write_stream = await self._exit_stack.enter_async_context(stdio_client(params))
 
-            # Enter client session
-            self._session = await self._exit_stack.enter_async_context(
-                ClientSession(read_stream, write_stream)
-            )
+                # Enter client session
+                self._session = await self._exit_stack.enter_async_context(
+                    ClientSession(read_stream, write_stream)
+                )
 
-            # Initialize handshake
-            init_res = await self._session.initialize()
-            logger.info("Connected to MCP server: %s (v%s)", init_res.server_info.name, init_res.server_info.version)
+                # Initialize handshake & discover tools with bounded timeout
+                init_res = await asyncio.wait_for(self._session.initialize(), timeout=self.connect_timeout_seconds)
+                logger.info("Connected to MCP server: %s (v%s)", init_res.server_info.name, init_res.server_info.version)
 
-            # Discover tools
-            tools_res = await self._session.list_tools()
-            self._discovered_tools = {t.name: t for t in tools_res.tools}
+                tools_res = await asyncio.wait_for(self._session.list_tools(), timeout=self.connect_timeout_seconds)
+                self._discovered_tools = {t.name: t for t in tools_res.tools}
 
-            # Validate expected tools are registered
-            missing_tools = EXPECTED_TOOLS - set(self._discovered_tools.keys())
-            if missing_tools:
-                raise MCPConnectionError(f"MCP server is missing expected tools: {missing_tools}")
+                # Validate expected tools are registered
+                missing_tools = EXPECTED_TOOLS - set(self._discovered_tools.keys())
+                if missing_tools:
+                    raise MCPConnectionError(f"MCP server is missing expected tools: {missing_tools}")
 
-            self._is_connected = True
-            logger.info("Discovered and validated %d MCP tools.", len(self._discovered_tools))
+                self._is_connected = True
+                logger.info("Discovered and validated %d MCP tools.", len(self._discovered_tools))
+                return
 
-        except Exception as exc:
-            await self.close()
-            raise MCPConnectionError(f"Failed to connect to MCP server: {exc}") from exc
+            except Exception as exc:
+                last_exc = exc
+                await self.close()
+                if attempt == 0:
+                    logger.warning("Transient MCP connect failure (retrying once): %s", exc)
+                    await asyncio.sleep(0.25)
+
+        raise MCPConnectionError(f"Failed to connect to MCP server: {last_exc}") from last_exc
 
     async def close(self) -> None:
         """Closes session and terminates MCP server subprocess cleanly."""
         if self._exit_stack:
             try:
-                await self._exit_stack.aclose()
+                await asyncio.wait_for(self._exit_stack.aclose(), timeout=5.0)
             except Exception as exc:
                 logger.warning("Error during MCP client close: %s", exc)
             finally:
@@ -209,7 +226,10 @@ class RetailMindMCPClient:
             args["caller_user_id"] = self.caller_user_id
 
         try:
-            call_res = await self._session.call_tool(name=name, arguments=args)
+            call_res = await asyncio.wait_for(
+                self._session.call_tool(name=name, arguments=args),
+                timeout=self.call_timeout_seconds,
+            )
 
             if call_res.is_error:
                 error_text = "Tool reported error."

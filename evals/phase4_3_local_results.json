@@ -1,0 +1,28 @@
+{
+  "phase": "4.3",
+  "live_executed": false,
+  "external_gemini_blocked": true,
+  "before_phase4_1_baseline": {
+    "guard_blocks_derived_aov": true,
+    "guard_wipes_recommendation_with_marketing_word": true,
+    "context_period_entity_binding": false
+  },
+  "after_phase4_3": {
+    "derived_metrics_supported": [
+      "aov",
+      "growth_pct",
+      "revenue_share_pct",
+      "gross_margin_pct",
+      "return_rate_pct"
+    ],
+    "derived_aov_accepted": true,
+    "general_recommendations_accepted": true,
+    "unbacked_cost_claims_blocked": true,
+    "partial_isolation_supported": true,
+    "period_mismatch_blocked": true,
+    "entity_mismatch_blocked": true,
+    "currency_and_unit_mismatch_blocked": true,
+    "cross_session_observation_blocked": true,
+    "missing_cost_and_zero_division_safe": true
+  }
+}

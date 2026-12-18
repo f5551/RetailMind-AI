@@ -55,14 +55,26 @@ class CostTracker:
     cumulative_billed_cost_usd: float = 0.0
     billed_status: str = "UNKNOWN_NO_BILLING_EVIDENCE"
     metadata_status: str = "CONSISTENT_VERIFIED"
+    unmetered_call_failures: int = 0
     turns: List[TurnCost] = field(default_factory=list)
 
-    def pre_flight_check(self) -> None:
+    def pre_flight_check(self, min_remaining_usd: float = 0.0) -> None:
         """Verifies cumulative task spending is strictly below the budget ceiling."""
         if self.cumulative_cost_usd >= self.budget_cap_usd:
             raise BudgetExceededError(
                 f"Task cumulative cost ${self.cumulative_cost_usd:.6f} reached or exceeded budget cap of ${self.budget_cap_usd:.2f}."
             )
+        if min_remaining_usd > 0.0 and self.cumulative_cost_usd > 0.0:
+            remaining = self.budget_cap_usd - self.cumulative_cost_usd
+            if remaining < min_remaining_usd:
+                raise BudgetExceededError(
+                    f"Remaining budget ${remaining:.6f} is below estimated next call headroom ${min_remaining_usd:.4f}."
+                )
+
+    def record_unmetered_failure(self) -> None:
+        """Marks that an API call failed/timed out without provider usage metadata."""
+        self.unmetered_call_failures += 1
+        self.metadata_status = "PARTIAL_UNKNOWN_DUE_TO_DISCONNECT_OR_TIMEOUT"
 
     def record_usage(self, turn_index: int, usage_metadata: Any) -> TurnCost:
         """Records token metrics from Gemini API response and updates cumulative cost.
@@ -214,6 +226,7 @@ class CostTracker:
             "cumulative_billed_cost_usd": round(self.cumulative_billed_cost_usd, 6),
             "billed_status": self.billed_status,
             "metadata_status": self.metadata_status,
+            "unmetered_call_failures": self.unmetered_call_failures,
             "pricing_source": "Official Gemini API Standard Pricing (https://ai.google.dev/gemini-api/docs/pricing, verified 2026-11-03)",
             "pricing_rates": {
                 "input_per_million": self.usd_per_million_input,
