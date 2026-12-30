@@ -1901,9 +1901,14 @@ elif active_view == "agent":
             if not st.session_state.dataset_loaded:
                 _cta_c1, _cta_c2 = st.columns(2)
                 with _cta_c1:
-                    if st.button(t("agent_btn_upload_csv", lang), type="primary", use_container_width=True, key="btn_agent_upload_csv"):
-                        _navigate_to_view("dataset")
-                        st.rerun()
+                    st.button(
+                        t("agent_btn_upload_csv", lang),
+                        type="primary",
+                        use_container_width=True,
+                        key="btn_agent_upload_csv",
+                        on_click=_navigate_to_view,
+                        args=("dataset",),
+                    )
                 with _cta_c2:
                     if sample_csv_path.exists():
                         if st.button(t("agent_btn_try_sample", lang), use_container_width=True, key="btn_agent_empty_load"):
